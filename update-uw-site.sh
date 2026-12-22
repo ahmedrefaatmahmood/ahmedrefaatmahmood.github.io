@@ -19,6 +19,8 @@ main() {
   for item in "${items[@]}"; do
     [ -e "$work/site/$item" ] || { echo "$item is missing from GitHub. Nothing was changed." >&2; exit 1; }
   done
+  # The links to the UW site would point to the page itself there, so leave them out.
+  sed -i '/data-github-only/d' "$work/site/index.html"
 
   mkdir -p "$backup"
   for item in "${items[@]}"; do
