@@ -69,6 +69,8 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .split h3.next,.cols h3.next{margin-top:40px}
 .items>div{border-top:1px solid #d9b5b6;padding-block:20px 24px}
 .items h3{margin-bottom:8px}
+.book{display:grid;grid-template-columns:clamp(92px,11vw,128px) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:start}
+.book img{display:block;width:100%;height:auto}
 .work .side{border-top:1px solid #d9b5b6;padding-top:20px}
 .work dl>div:first-child{border-top:0;padding-top:0}
 
@@ -180,7 +182,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
       <h2>Research and selected work</h2>
       <div class="split">
         <div class="items">
-          <div><h3>A book on spatial-keyword queries</h3><p><a href="https://doi.org/10.1007/978-3-031-01867-1">Scalable Processing of Spatial-Keyword Queries</a>, written with Walid G. Aref, covers how large systems index, partition and query text tied to places.</p></div>
+          <div class="book"><a href="https://doi.org/10.1007/978-3-031-01867-1"><img src="book-cover.jpg" width="316" height="396" alt="Cover of Scalable Processing of Spatial-Keyword Queries"></a><div><h3>A book on spatial-keyword queries</h3><p><a href="https://doi.org/10.1007/978-3-031-01867-1">Scalable Processing of Spatial-Keyword Queries</a>, written with Walid G. Aref, covers how large systems index, partition and query text tied to places.</p></div></div>
           <div><h3>Rewriting SQL with large language models</h3><p>At Google I lead the design of LLM-powered SQL-to-SQL rewrite tools. They use large language models to automate query performance tuning.</p></div>
           <div><h3>Learning how to partition spatial joins</h3><p>SOLAR learns from past workloads how to partition data for distributed spatial joins, with overall join runtime up to 3.6× faster than state-of-the-art systems. ICDE 2026, <a href="https://arxiv.org/abs/2504.01292">read the paper</a>.</p></div>
           <div><h3>Geospatial queries in Google’s F1 Query</h3><p>F1 Query is Google’s federated SQL engine. I am a core contributor to F1 Geo, which brings distributed geospatial joins and predicates to it, and first author of the paper describing the system at ACM SIGSPATIAL 2026.</p></div>

@@ -11,5 +11,5 @@ To update the UW copy, sign in to a CS Linux machine and run:
 
 The UW copy leaves out homepage lines marked `data-github-only` (the links to the UW site itself).
 
-The site is `index.html`, `ahmed.jpg` and `courses/` (CS 544 and CS 564). The script copies only those.
+The site is `index.html`, `ahmed.jpg`, `book-cover.jpg` and `courses/` (CS 544 and CS 564). The script copies only those.
 `cs182summer2017/`, `cs381spring2016/` and the other older pages stay on GitHub only.
