@@ -8,7 +8,7 @@ set -euo pipefail
 main() {
   local repo="${SITE_REPO:-https://github.com/ahmedrefaatmahmood/ahmedrefaatmahmood.github.io.git}"
   local dest="${SITE_DEST:-$HOME/public/html}"
-  local items=(index.html ahmed.jpg cs544 564)
+  local items=(index.html ahmed.jpg courses)
   local backup work item
   backup="$HOME/website-backups/$(date +%Y-%m-%d-%H%M%S)"
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 564: Database Management Systems | Ahmed R. Mahmood</title>
+<meta name="description" content="CS 564, Database Management Systems, taught by Ahmed R. Mahmood at UW–Madison in Spring 2026 and Fall 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c5050c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M8 0h1v16H8zM0 8h16v1H0zM3.5 8h1v8h-1zM0 12h8v1H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../cs544/course.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="index.html">CS 564</a>
+    <nav aria-label="Course">
+      <a href="#project">Project</a>
+      <a href="../../index.html#teaching">All courses</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap head">
+  <h1>Database Management Systems</h1>
+  <p class="sub">CS 564, UW–Madison</p>
+  <p class="lead">The design and implementation of database systems: data models, file organization, query processing, concurrency control and recovery, with a focus on engineering high-performance storage and query engines.</p>
+  <dl class="facts">
+    <div><dt>Taught</dt><dd>Spring 2026 and Fall 2026</dd></div>
+    <div><dt>Instructor</dt><dd>Ahmed R. Mahmood</dd></div>
+  </dl>
+</div>
+<div class="wrap" id="project" style="padding-bottom:72px">
+<h2>The Minirel project</h2>
+<p class="prose" style="margin-bottom:28px">Students build the core layers of Minirel, a small relational database system, one stage at a time.</p>
+<article class="proj"><p class="n">3</p><div><h3><a href="minirel-project/project-stage3.html">Buffer manager</a></h3><p>Implement the buffer pool that keeps database pages in memory, with the Clock and Enhanced Second-Chance replacement policies, and compare the two.</p></div><p class="due">Background: <a href="minirel-project/iolayer.htm">the Minirel I/O layer</a></p></article>
+<article class="proj"><p class="n">4</p><div><h3><a href="minirel-project/project-stage4.html">Heap file manager</a></h3><p>Store records in heap files and scan them for the records that match a filter.</p></div><p class="due">Background: <a href="minirel-project/pageclass.htm">the Minirel Page class</a></p></article>
+<article class="proj"><p class="n">5</p><div><h3><a href="minirel-project/project-stage5.html">Front end and database utilities</a></h3><p>How Minirel reads commands and keeps its catalogs. Students do not build this stage.</p></div><p class="due">For reference</p></article>
+<article class="proj"><p class="n">6</p><div><h3><a href="minirel-project/project-stage6.html">Query and update operators</a></h3><p>Implement selection, projection, insertion and deletion for SQL-like commands.</p></div><p class="due"></p></article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../../index.html">Ahmed R. Mahmood</a>, Computer Sciences, UW–Madison</p>
+    <p>Also taught by Ahmed: <a href="../cs544/index.html">CS 544: Introduction to Big Data Systems</a>, Spring 2027</p>
+    <small>The Minirel project pages are based on <a href="https://pages.cs.wisc.edu/~anhai/courses/564/">CS 564 materials by AnHai Doan</a>.</small>
+  </div>
+</footer>
+</body>
+</html>

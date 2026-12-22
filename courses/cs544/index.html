@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule | CS 544 Spring 2027</title>
+<meta name="description" content="Schedule for CS 544, Introduction to Big Data Systems, at UW–Madison.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c5050c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M8 0h1v16H8zM0 8h16v1H0zM3.5 8h1v8h-1zM0 12h8v1H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="index.html">CS 544</a>
+    <nav aria-label="Course">
+      <a href="index.html" aria-current="page">Schedule</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="projects.html">Projects</a>
+      <a href="help.html">Get help</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap head">
+  <h1>Introduction to Big Data Systems</h1>
+  <p class="sub">CS 544, Spring 2027, UW–Madison</p>
+  <p class="lead">Deploy and use distributed systems to store and analyze large datasets, from Linux and Docker to Spark, Cassandra, Kafka and BigQuery, and learn how these systems work with AI.</p>
+  <dl class="facts">
+    <div><dt>Class</dt><dd>Mondays and Fridays, 4:00–5:15 PM</dd></div>
+    <div><dt>Place</dt><dd>Educational Sciences, room TBD</dd></div>
+    <div><dt>Instructor</dt><dd>Ahmed R. Mahmood</dd></div>
+    <div><dt>First and last class</dt><dd>January 22 and April 30</dd></div>
+  </dl>
+  <p class="note"><strong>All course content, dates and deadlines are subject to change.</strong> Changes will be announced to the class.</p>
+</div>
+<div class="wrap" style="padding-bottom:72px">
+<section class="unit"><h2>Part 1: Resources</h2>
+<div class="day" data-d="2027-01-22"><p class="date">Fri Jan 22</p><div><p class="topic">Course intro; Linux shell, part 1</p><p class="read">Read: <a href="syllabus.html">Syllabus</a></p></div><div class="due"></div></div>
+<div class="day" data-d="2027-01-25"><p class="date">Mon Jan 25</p><div><p class="topic">Linux shell, part 2; Linux pipelines</p><p class="read">Read: Kleppmann, chapter 10, “Batch Processing with Unix Tools”</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-01-29"><p class="date">Fri Jan 29</p><div><p class="topic">Docker 1; Docker 2, part 1</p></div><div class="due"><p>Release <a href="projects.html#p1">P1: Docker</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-02-01"><p class="date">Mon Feb 1</p><div><p class="topic">Docker 2, part 2; Network overview</p><p class="read">Read: Kleppmann, chapter 4, “Encoding and Evolution”</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-02-05"><p class="date">Fri Feb 5</p><div><p class="topic">gRPC; Distributed computing, part 1</p><p class="read">Read: <a href="https://grpc.io/docs/languages/python/basics/">gRPC basics tutorial</a></p></div><div class="due"></div></div>
+<div class="day" data-d="2027-02-08"><p class="date">Mon Feb 8</p><div><p class="topic">Distributed computing, part 2; Cache concepts</p><p class="read">Read: Gregg, <i>Systems Performance</i>, sections 6.2.2 and 6.4.1 (CPU caches and latency)</p></div><div class="due"><p>CBEF quiz 1 this week: Linux and Docker</p></div></div>
+<div class="day" data-d="2027-02-12"><p class="date">Fri Feb 12</p><div><p class="topic">Cache implementation; Cache-friendly programs, part 1</p><p class="read">Read: <a href="http://igoro.com/archive/gallery-of-processor-cache-effects/">Gallery of Processor Cache Effects</a>, examples 1 and 2</p></div><div class="due"><p>Release <a href="projects.html#p2">P2: Network and memory</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-02-15"><p class="date">Mon Feb 15</p><div><p class="topic">Cache-friendly programs, part 2; Threads</p><p class="read">Read: <i>Fluent Python</i>, 2nd edition, chapter 19, through “A Bit of Jargon”</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-02-19"><p class="date">Fri Feb 19</p><div><p class="topic">Locks; Advanced concurrency and block devices, part 1</p><p class="read">Read: <i>Mastering Concurrency in Python</i>, “Working With Threads in Python”</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-02-22"><p class="date">Mon Feb 22</p><div><p class="topic">Advanced concurrency and block devices, part 2; File systems and formats</p><p class="read">Read: Kleppmann, chapter 3, on analytics and column-oriented storage</p></div><div class="due"><p>CBEF quiz 2 this week: network and memory</p></div></div></section>
+<section class="unit"><h2>Part 2: Clusters</h2>
+<div class="day" data-d="2027-02-26"><p class="date">Fri Feb 26</p><div><p class="topic">MySQL; SQL practice, part 1</p><p class="read">Read: <i>MySQL Crash Course</i>, chapters 3 and 5; Kleppmann, chapter 7, “The Meaning of ACID”</p></div><div class="due"><p>Release <a href="projects.html#p3">P3: Compute and storage</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-03-01"><p class="date">Mon Mar 1</p><div><p class="topic">SQL practice, part 2; Hadoop and HDFS</p><p class="read">Read: <i>Mastering Hadoop 3</i>, chapter on the Hadoop Distributed File System</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-03-05"><p class="date">Fri Mar 5</p><div><p class="topic">MapReduce; Spark RDDs, part 1</p><p class="read">Read: <i>Learning Spark</i>, chapter 9, on storage, databases and data lakes</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-03-08"><p class="date">Mon Mar 8</p><div><p class="topic">Spark RDDs, part 2; Spark DataFrames</p><p class="read">Read: <i>Learning Spark</i>, chapter 4</p></div><div class="due"><p>Release <a href="projects.html#p4">P4: SQL and HDFS</a> (due TBD)</p></div></div>
+<div class="day exam" data-d="2027-03-12"><p class="date">Fri Mar 12</p><div><p class="topic">No lecture: class held open for a midterm</p><p class="read">Exam dates are TBD.</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-03-15"><p class="date">Mon Mar 15</p><div><p class="topic">Spark SQL; Spark internals and performance, part 1</p><p class="read">Read: Kleppmann, chapter 10, “Reduce-Side Joins and Grouping”; <i>Learning Spark</i>, chapter 7</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-03-19"><p class="date">Fri Mar 19</p><div><p class="topic">Spark internals and performance, part 2; Spark machine learning</p><p class="read">Read: <i>Learning Spark</i>, chapter 10</p></div><div class="due"><p>Release <a href="projects.html#p5">P5: Spark</a> (due TBD)</p></div></div>
+<div class="day off"><p class="date">Mar 20–28</p><div><p class="topic">Spring recess</p><p class="read">No class on March 22 or March 26.</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-03-29"><p class="date">Mon Mar 29</p><div><p class="topic">How distributed systems support AI training</p><p class="read">Splitting data and models across machines, keeping workers in sync, feeding training from distributed storage, and recovering from failures</p></div><div class="due"><p>CBEF quiz 3 this week: Spark</p></div></div>
+<div class="day" data-d="2027-04-02"><p class="date">Fri Apr 2</p><div><p class="topic">HBase and Cassandra; Cassandra Query Language, part 1</p><p class="read">Read: <i>Cassandra: The Definitive Guide</i>, chapter 4</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-04-05"><p class="date">Mon Apr 5</p><div><p class="topic">Cassandra Query Language, part 2; Partitioning</p><p class="read">Read: <i>Cassandra: The Definitive Guide</i>, chapter 6, “Data Centers and Racks” to “Hinted Handoff”</p></div><div class="due"><p>Release <a href="projects.html#p6">P6: Cassandra</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-04-09"><p class="date">Fri Apr 9</p><div><p class="topic">Replication; Kafka concepts, part 1</p><p class="read">Read: <i>Kafka: The Definitive Guide</i>, chapter 1, “Enter Kafka”</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-04-12"><p class="date">Mon Apr 12</p><div><p class="topic">Kafka concepts, part 2; Kafka demos</p></div><div class="due"><p>CBEF quiz 4 this week: Cassandra</p></div></div></section>
+<section class="unit"><h2>Part 3: Cloud</h2>
+<div class="day" data-d="2027-04-16"><p class="date">Fri Apr 16</p><div><p class="topic">Kafka reliability; The cloud, part 1</p><p class="read">Read: <i>Kafka: The Definitive Guide</i>, chapter 7</p></div><div class="due"><p>Release <a href="projects.html#p7">P7: Kafka</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-04-19"><p class="date">Mon Apr 19</p><div><p class="topic">The cloud, part 2; Google Cloud demos; Dataform and BigQuery types, part 1</p></div><div class="due"></div></div>
+<div class="day" data-d="2027-04-23"><p class="date">Fri Apr 23</p><div><p class="topic">Dataform and BigQuery types, part 2; BigQuery geographic data; BigQuery cost and performance</p><p class="read">Read: <i>Google BigQuery: The Definitive Guide</i>, chapter 8, on geographic data</p></div><div class="due"><p>Release <a href="projects.html#p8">P8: Cloud</a> (due TBD)</p></div></div>
+<div class="day" data-d="2027-04-26"><p class="date">Mon Apr 26</p><div><p class="topic">AI inside distributed data systems, including BigQuery machine learning</p><p class="read">Model training inside the database, language models in queries, vector search, and learned query optimization. <i>Google BigQuery: The Definitive Guide</i>, chapter 9</p></div><div class="due"><p>CBEF quiz 5 this week: Kafka and cloud</p></div></div>
+<div class="day exam" data-d="2027-04-30"><p class="date">Fri Apr 30</p><div><p class="topic">No lecture: class held open for a midterm</p><p class="read">Exam dates are TBD. This is the last class.</p></div><div class="due"></div></div></section>
+<p class="read" style="margin-top:28px">All project due dates and both midterm dates are TBD. CBEF quiz weeks are tentative. The 10 in-class quizzes are on unannounced days. Most readings are O’Reilly books, free to read online through the <a href="https://www.madisonpubliclibrary.org/resources/eresources/oreilly-public-libraries-tech-ebooks-and-digital-learning">Madison Public Library</a>.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../../index.html">Ahmed R. Mahmood</a>, Computer Sciences, UW–Madison</p>
+    <p>Also taught by Ahmed: <a href="../564/index.html">CS 564: Database Management Systems</a>, Spring 2026 and Fall 2026</p>
+    <small>Course materials adapted, with permission, from CS 544 by Tyler Caraza-Harter.</small>
+  </div>
+</footer>
+<script>
+{
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = [...document.querySelectorAll('.day[data-d]')].find(d => new Date(d.dataset.d + 'T00:00') >= today);
+  if (day) {
+    day.classList.add('next');
+    day.querySelector('.date').insertAdjacentHTML('beforeend', '<br><span class="badge">Next class</span>');
+  }
+}
+</script>
+</body>
+</html>
