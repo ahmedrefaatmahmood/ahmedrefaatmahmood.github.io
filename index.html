@@ -68,6 +68,7 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);border-top:1px solid rgba(255,255,255,.45);margin-top:clamp(32px,4vw,52px);padding-top:clamp(28px,3vw,40px)}
 .pair h3{margin-bottom:10px}
 
+.cite{margin-bottom:24px}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filt[hidden]{display:none}
 .filt button{font:500 16px var(--text);min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
@@ -84,6 +85,17 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .yr .v a{margin-left:12px;display:inline-block}
 mark{background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
 
+.awards{background:var(--tint)}
+.top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px)}
+.top2>div{border-top:4px solid var(--red);padding-top:20px}
+.when{font:800 clamp(52px,6.4vw,80px)/1 var(--display);letter-spacing:-.03em;color:var(--red)}
+.top2 h3{font-size:clamp(22px,2.3vw,28px);margin:12px 0 10px}
+.awards .sub{margin:clamp(36px,4vw,52px) 0 14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,44px)}
+.three li{border-top:1px solid #d9b5b6;padding-block:14px}
+.three b,.three span{display:block}
+.three span{font-size:16px;color:#4a494b}
+
 .teach{background:var(--tint)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
 .cols h3{margin-bottom:14px}
@@ -95,7 +107,6 @@ dd{color:var(--soft);font-size:16px}
 .teach dd{color:#4a494b}
 .teach .d{margin-top:6px;color:var(--ink)}
 .cols.more{margin-top:48px}
-.teach h3.next{margin-top:48px}
 
 footer{background:var(--ink);color:#fff}
 footer a{color:#fff}
@@ -106,7 +117,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
 
 @media(max-width:860px){
-  .hero .wrap,.lead-work,.pair,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.lead-work,.pair,.cols,.top2,.three,footer .wrap{grid-template-columns:minmax(0,1fr)}
   figure{max-width:300px;width:100%}
   .lead-work>div+div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.45);padding-top:28px}
   .yr{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -117,10 +128,12 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   .top .me{display:block;padding:10px 0 0}
   .top nav{gap:6px;justify-content:space-between}
   .top nav a{padding:10px 0;font-size:14px}
+  .top nav a[href="#work"]{display:none}
   .yr .v a{padding-block:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.teach,footer{background:#fff;color:#000}.work a,footer a{color:#000}}
+@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.awards,.teach,footer{background:#fff;color:#000}.work a,footer a{color:#000}}
+@media (max-width:380px){.top nav a{font-size:13px}}
 </style>
 </head>
 <body>
@@ -130,6 +143,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
     <a class="me" href="#home">Ahmed R. Mahmood</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#awards">Awards</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Teaching</a>
       <a href="#background">Background</a>
@@ -188,9 +202,32 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
     </div>
   </section>
 
+  <section class="awards band" id="awards">
+    <div class="wrap">
+      <h2>Awards</h2>
+      <div class="top2">
+        <div><p class="when">2024</p><h3>Best Demo Award, ACM SIGSPATIAL</h3><p>For <a href="https://sigspatial2024.sigspatial.org/awards/">Pyneapple-L</a>, a system for scalable, learning-based spatial analysis.</p></div>
+        <div><p class="when">2017</p><h3>First place, ACM SIGSPATIAL Student Research Competition</h3><p>Graduate category, for research on Tornado, a distributed system for streams of text and location data.</p></div>
+      </div>
+      <h3 class="sub">Teaching awards</h3>
+      <ul class="three">
+        <li><b>Raymond Boyce Graduate Teacher Award</b><span>Purdue University, 2015. <a href="https://www.cs.purdue.edu/news/articles/2025/2025_purdue_cs_awards.html">About the award</a></span></li>
+        <li><b><a href="https://www.purdue.edu/newsroom/archive/purduetoday/releases/2015/Q2/graduate-students-honored-for-teaching-excellence.html">Teaching Academy Graduate Teaching Award</a></b><span>Purdue University, 2015</span></li>
+        <li><b>CS Teaching Fellow Program</b><span>Purdue University, 2015–2016</span></li>
+      </ul>
+      <h3 class="sub">Travel awards and earlier honors</h3>
+      <ul class="three">
+        <li><b>ACM travel awards</b><span>SIGMOD, 2017, and SIGSPATIAL, 2016 and 2017</span></li>
+        <li><b>Prof. Naeem Abo Taleb Prize</b><span>For top computer science students, Alexandria University, 2006. Also Faculty Certificate of Honor, 2001–2006</span></li>
+        <li><b>National Scholarship for Academic Excellence</b><span>Egyptian Ministry of Higher Education, 2001</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band" id="publications">
     <div class="wrap">
       <h2>Publications</h2>
+      <p class="cite">See citations and the latest list on <a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a>.</p>
       <div class="filt" role="group" aria-label="Filter publications by topic" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">AI and machine learning</button><button type="button" data-f="systems" aria-pressed="false">Distributed systems</button><button type="button" data-f="text" aria-pressed="false">Spatial-keyword</button><button type="button" data-f="index" aria-pressed="false">Indexing</button><button type="button" data-f="analytics" aria-pressed="false">Spatial analytics</button></div>
       <div id="pubs">
       <section class="yr"><h3>2026</h3><ul>
@@ -205,37 +242,53 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
         <li data-t="ai analytics"><h4>Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis</h4><p>Yongyi Liu, Nicolas Lee, Yunfan Kang, Mohammad Reza Shahneh, <b>Ahmed R. Mahmood</b>, Vishal Rohith Chinnam, Aparna Vivek Sarawadekar, Samet Oymak, Ibrahim Sabek, Amr Magdy</p><p class="v">ACM SIGSPATIAL <mark>Best Demo Award</mark> <a href="https://doi.org/10.1145/3678717.3691228" aria-label="DOI: Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis">DOI</a></p></li>
         <li data-t="analytics"><h4>Pyneapple-R: Scalable and Expressive Spatial Regionalization</h4><p>Yunfan Kang, Yongyi Liu, Hussah Alrashid, Akash Bilgi, Siddhant Purohit, <b>Ahmed R. Mahmood</b>, Sergio J. Rey, Amr Magdy</p><p class="v">IEEE ICDE <a href="https://doi.org/10.1109/ICDE60146.2024.00437" aria-label="DOI: Pyneapple-R: Scalable and Expressive Spatial Regionalization">DOI</a></p></li>
       </ul></section>
-      <section class="yr"><h3>2022</h3><ul>
-        <li data-t="analytics"><h4>PRUC: P-Regions with User-Defined Constraint</h4><p>Yongyi Liu, <b>Ahmed R. Mahmood</b>, Amr Magdy, Sergio Rey</p><p class="v">PVLDB 15(3) <a href="https://doi.org/10.14778/3494124.3494133" aria-label="DOI: PRUC: P-Regions with User-Defined Constraint">DOI</a></p></li>
-        <li data-t="index"><h4>An Experimental Evaluation and Investigation of Waves of Misery in R-trees</h4><p>Lu Xing, Eric Lee, Tong An, Bo-Cheng Chu, <b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Jianguo Wang, Walid G. Aref</p><p class="v">PVLDB 15(3) <a href="https://www.vldb.org/pvldb/vol15/p478-aref.pdf" aria-label="PDF: An Experimental Evaluation and Investigation of Waves of Misery in R-trees">PDF</a></p></li>
+      <section class="yr"><h3>2023</h3><ul>
+        <li data-t="analytics"><h4>Scalable Evaluation of Local K-Function for Radius-Accurate Hotspot Detection in Spatial Networks</h4><p>Yongyi Liu, Yunfan Kang, <b>Ahmed R. Mahmood</b>, Amr Magdy</p><p class="v">ACM SIGSPATIAL <a href="https://doi.org/10.1145/3589132.3625646" aria-label="DOI: Scalable Evaluation of Local K-Function for Radius-Accurate Hotspot Detection in Spatial Networks">DOI</a></p></li>
       </ul></section>
       <section class="yr"><h3>2021</h3><ul>
         <li data-t="systems"><h4>Horizon: Scalable Dependency-driven Data Cleaning</h4><p>El Kindi Rezig, Mourad Ouzzani, Walid G. Aref, Ahmed K. Elmagarmid, <b>Ahmed R. Mahmood</b>, Michael Stonebraker</p><p class="v">PVLDB 14(11) <a href="https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf" aria-label="PDF: Horizon: Scalable Dependency-driven Data Cleaning">PDF</a></p></li>
         <li data-t="systems"><h4>SWARM: Adaptive Load Balancing in Distributed Streaming Systems for Big Spatial Data</h4><p>Anas Daghistani, Walid G. Aref, Arif Ghafoor, <b>Ahmed R. Mahmood</b></p><p class="v">ACM Transactions on Spatial Algorithms and Systems 7(3) <a href="https://arxiv.org/abs/2002.11862" aria-label="arXiv: SWARM: Adaptive Load Balancing in Distributed Streaming Systems for Big Spatial Data">arXiv</a></p></li>
+        <li data-t="analytics"><h4>PRUC: P-Regions with User-Defined Constraint</h4><p>Yongyi Liu, <b>Ahmed R. Mahmood</b>, Amr Magdy, Sergio Rey</p><p class="v">PVLDB 15(3) <a href="https://doi.org/10.14778/3494124.3494133" aria-label="DOI: PRUC: P-Regions with User-Defined Constraint">DOI</a></p></li>
+        <li data-t="index"><h4>An Experimental Evaluation and Investigation of Waves of Misery in R-trees</h4><p>Lu Xing, Eric Lee, Tong An, Bo-Cheng Chu, <b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Jianguo Wang, Walid G. Aref</p><p class="v">PVLDB 15(3) <a href="https://www.vldb.org/pvldb/vol15/p478-aref.pdf" aria-label="PDF: An Experimental Evaluation and Investigation of Waves of Misery in R-trees">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2020</h3><ul>
         <li data-t="systems"><h4>Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems</h4><p>Ahmed S. Abdelhamid, <b>Ahmed R. Mahmood</b>, Anas Daghistani, Walid G. Aref</p><p class="v">ACM SIGMOD <a href="https://www.cs.purdue.edu/homes/aref/papers/sigmod2020.pdf" aria-label="PDF: Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems">PDF</a> <a href="https://github.com/purduedb/Prompt" aria-label="Code: Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems">Code</a></p></li>
+        <li data-t="systems text"><h4>SSTD: A Distributed System on Streaming Spatio-Textual Data</h4><p>Yue Chen, Zhida Chen, Gao Cong, <b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">PVLDB 13(11) <a href="https://doi.org/10.14778/3407790.3407825" aria-label="DOI: SSTD: A Distributed System on Streaming Spatio-Textual Data">DOI</a></p></li>
+        <li data-t="systems"><h4>LocationSpark: In-memory Distributed Spatial Query Processing and Optimization</h4><p>Mingjie Tang, Yongyang Yu, <b>Ahmed R. Mahmood</b>, Qutaibah M. Malluhi, Mourad Ouzzani, Walid G. Aref</p><p class="v">Frontiers in Big Data 3 <a href="https://www.frontiersin.org/articles/10.3389/fdata.2020.00030" aria-label="Article: LocationSpark: In-memory Distributed Spatial Query Processing and Optimization">Article</a></p></li>
       </ul></section>
       <section class="yr"><h3>2019</h3><ul>
         <li data-t="text"><h4>Scalable Processing of Spatial-Keyword Queries</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Morgan &amp; Claypool, Synthesis Lectures on Data Management <mark>Book</mark> <a href="https://doi.org/10.1007/978-3-031-01867-1" aria-label="Publisher: Scalable Processing of Spatial-Keyword Queries">Publisher</a></p></li>
         <li data-t="index"><h4>Spatio-temporal Access Methods: A Survey (2010–2017)</h4><p><b>Ahmed R. Mahmood</b>, Sri Punni, Walid G. Aref</p><p class="v">GeoInformatica 23(1) <a href="https://doi.org/10.1007/s10707-018-0329-2" aria-label="DOI: Spatio-temporal Access Methods: A Survey (2010–2017)">DOI</a></p></li>
+        <li data-t="index"><h4>An Investigation of Grid-enabled Tree Indexes for Spatial Query Processing</h4><p>Jaewoo Shin, <b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">ACM SIGSPATIAL <a href="https://doi.org/10.1145/3347146.3359384" aria-label="DOI: An Investigation of Grid-enabled Tree Indexes for Spatial Query Processing">DOI</a></p></li>
+        <li data-t="systems"><h4>Streaming Big Spatial Data</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Encyclopedia of Big Data Technologies, book chapter <a href="https://doi.org/10.1007/978-3-319-77525-8_70" aria-label="DOI: Streaming Big Spatial Data">DOI</a></p></li>
       </ul></section>
       <section class="yr"><h3>2018</h3><ul>
         <li data-t="text"><h4>Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster</h4><p><b>Ahmed R. Mahmood</b>, Anas Daghistani, Ahmed M. Aly, Mingjie Tang, Saleh Basalamah, Sunil Prabhakar, Walid G. Aref</p><p class="v">ACM SIGSPATIAL <a href="https://arxiv.org/abs/1709.02533" aria-label="arXiv: Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster">arXiv</a></p></li>
         <li data-t="text"><h4>FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Walid G. Aref</p><p class="v">IEEE ICDE <a href="https://arxiv.org/abs/1709.02529" aria-label="arXiv: FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams">arXiv</a></p></li>
+        <li data-t="index"><h4>Disk-Based Indexing of Recent Trajectories</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Tatiana Kuznetsova, Saleh Basalamah, Walid G. Aref</p><p class="v">ACM Transactions on Spatial Algorithms and Systems 4(3)</p></li>
+        <li data-t="index"><h4>Indexing with Crowds</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Saleh Basalamah</p><p class="v">Encyclopedia of Database Systems, book chapter <a href="https://doi.org/10.1007/978-1-4614-8265-9_80656" aria-label="DOI: Indexing with Crowds">DOI</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2017</h3><ul>
+        <li data-t="text"><h4>Query Processing Techniques for Big Spatial-Keyword Data</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">ACM SIGMOD, tutorial <a href="https://www.cs.purdue.edu/homes/aref/papers/sigmod2017tutorial.pdf" aria-label="PDF: Query Processing Techniques for Big Spatial-Keyword Data">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2016</h3><ul>
         <li data-t="systems"><h4>Cruncher: Distributed In-Memory Processing for Location-Based Services</h4><p>Ahmed S. Abdelhamid, Mingjie Tang, Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Thamir Qadah, Walid G. Aref, Saleh Basalamah</p><p class="v">IEEE ICDE, demo <a href="https://www.cs.purdue.edu/homes/aref/papers/icde2016-cruncher.pdf" aria-label="PDF: Cruncher: Distributed In-Memory Processing for Location-Based Services">PDF</a></p></li>
+        <li data-t="text"><h4>Atlas: On the Expression of Spatial-Keyword Group Queries Using Extended Relational Constructs</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Ahmed M. Aly, Mingjie Tang</p><p class="v">ACM SIGSPATIAL <a href="https://www.cs.purdue.edu/homes/aref/papers/sigspatial2016atlas.pdf" aria-label="PDF: Atlas: On the Expression of Spatial-Keyword Group Queries Using Extended Relational Constructs">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2015</h3><ul>
         <li data-t="systems"><h4>AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Mohamed S. Hassan, Walid G. Aref, Mourad Ouzzani, Hazem Elmeleegy, Thamir Qadah</p><p class="v">PVLDB 8(13) <a href="https://elmi.hbku.edu.qa/en/publications/aqwa-adaptive-query-workload-aware-partitioning-of-big-spatial-da/" aria-label="Record: AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">Record</a></p></li>
         <li data-t="text"><h4>Tornado: A Distributed Spatio-Textual Stream Processing System</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Thamir Qadah, El Kindi Rezig, Anas Daghistani, Amgad Madkour, Ahmed S. Abdelhamid, Mohamed S. Hassan, Walid G. Aref, Saleh Basalamah</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-tornado-demo.pdf" aria-label="PDF: Tornado: A Distributed Spatio-Textual Stream Processing System">PDF</a></p></li>
+        <li data-t="systems"><h4>A Demonstration of AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, Ahmed S. Abdelhamid, <b>Ahmed R. Mahmood</b>, Walid G. Aref, Mohamed S. Hassan, Hazem Elmeleegy, Mourad Ouzzani</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-aqwa-demo.pdf" aria-label="PDF: A Demonstration of AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2014</h3><ul>
         <li data-t="index"><h4>Indexing Recent Trajectories of Moving Objects</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Ahmed M. Aly, Saleh Basalamah</p><p class="v">ACM SIGSPATIAL <a href="https://www.cs.purdue.edu/homes/aref/papers/sigspatial2014.pdf" aria-label="PDF: Indexing Recent Trajectories of Moving Objects">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2013</h3><ul>
         <li data-t="index"><h4>The Palm-tree Index: Indexing with the Crowd</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Eduard Dragut, Saleh Basalamah</p><p class="v">VLDB DBCrowd workshop <a href="https://www.cs.purdue.edu/homes/aref/papers/dbcrowd2013.pdf" aria-label="PDF: The Palm-tree Index: Indexing with the Crowd">PDF</a></p></li>
+        <li data-t="systems"><h4>CRIS: Computational Research Infrastructure for Science</h4><p>Eduard C. Dragut, Peter Baker, Jia Xu, Muhammad I. Sarfraz, Elisa Bertino, Amgad Madhkour, Raghu Agarwal, <b>Ahmed R. Mahmood</b>, Sangchun Han</p><p class="v">IEEE IRI <a href="https://doi.org/10.1109/IRI.2013.6642486" aria-label="DOI: CRIS: Computational Research Infrastructure for Science">DOI</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2011</h3><ul>
+        <li data-t="systems"><h4>Defending against Energy Efficient Link Layer Jamming Denial of Service Attack in Wireless Sensor Networks</h4><p><b>Ahmed R. Mahmood</b>, Hussein H. Aly, Mohamed N. El-Derini</p><p class="v">IEEE/ACS AICCSA <a href="https://doi.org/10.1109/AICCSA.2011.6126589" aria-label="DOI: Defending against Energy Efficient Link Layer Jamming Denial of Service Attack in Wireless Sensor Networks">DOI</a></p></li>
       </ul></section>
       </div>
     </div>
@@ -268,12 +321,6 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
             <div><dt><a href="https://ahmedrefaatmahmood.github.io/cs182summer2017/cs182summer2017.html">CS 182: Foundations of Computer Science</a></dt><dd>Instructor, Summer 2017</dd><dd class="d">71 students, with three teaching assistants supervised.</dd></div>
             <div><dt><a href="https://ahmedrefaatmahmood.github.io/cs381spring2016/cs381spring2016.html">CS 381: Introduction to Algorithms</a></dt><dd>Instructor (Teaching Fellow), Spring 2016</dd><dd class="d">76 students, with two teaching assistants supervised.</dd></div>
           </dl>
-          <h3 class="next">Teaching awards</h3>
-          <dl>
-            <div><dt>Raymond Boyce Graduate Teacher Award</dt><dd>Purdue University, 2015. <a href="https://www.cs.purdue.edu/news/articles/2025/2025_purdue_cs_awards.html">About the award</a></dd></div>
-            <div><dt><a href="https://www.purdue.edu/newsroom/archive/purduetoday/releases/2015/Q2/graduate-students-honored-for-teaching-excellence.html">Teaching Academy Graduate Teaching Award</a></dt><dd>Purdue University, 2015</dd></div>
-            <div><dt>CS Teaching Fellow Program</dt><dd>Purdue University, 2015–2016</dd></div>
-          </dl>
         </div>
         <div>
           <h3>Teaching assistant work and training</h3>
@@ -301,10 +348,8 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
           </dl>
         </div>
         <div>
-          <h3>Awards, patents and service</h3>
+          <h3>Patents and service</h3>
           <dl>
-            <div><dt>Best Demo Award, ACM SIGSPATIAL</dt><dd>2024, for <a href="https://sigspatial2024.sigspatial.org/awards/">Pyneapple-L</a></dd></div>
-            <div><dt>First place, ACM SIGSPATIAL Student Research Competition</dt><dd>2017, graduate category</dd></div>
             <div><dt>Inventor</dt><dd>One pending US patent application</dd></div>
             <div><dt>NSF panel reviewer</dt><dd>2023, Information Integration and Informatics (III)</dd></div>
             <div><dt>Program committee member and reviewer</dt><dd>PVLDB, SIGMOD, ICDE, VLDB Journal, ACM TODS</dd></div>
