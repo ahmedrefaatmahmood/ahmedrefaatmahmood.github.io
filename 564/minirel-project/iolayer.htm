@@ -1,0 +1,359 @@
+
+<!-- saved from url=(0072)https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/iolayer.htm -->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Title" content="iolayer">
+<meta name="Keywords" content="">
+
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="Microsoft Word 11">
+<meta name="Originator" content="Microsoft Word 11">
+<link rel="File-List" href="https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/iolayer_files/filelist.xml">
+<title>iolayer</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>David DeWitt</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>David DeWitt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2007-02-13T01:32:00Z</o:Created>
+  <o:LastSaved>2007-02-13T01:32:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>1146</o:Words>
+  <o:Characters>6537</o:Characters>
+  <o:Company>University of Wisconsin</o:Company>
+  <o:Lines>54</o:Lines>
+  <o:Paragraphs>13</o:Paragraphs>
+  <o:CharactersWithSpaces>8027</o:CharactersWithSpaces>
+  <o:Version>11.768</o:Version>
+ </o:DocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:Zoom>150</w:Zoom>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:"Times New Roman";
+	panose-1:0 2 2 6 3 5 4 5 2 3;
+	mso-font-charset:0;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:50331648 0 0 0 1 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+h1
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:1;
+	font-size:24.0pt;
+	font-family:Times;
+	mso-font-kerning:18.0pt;
+	font-weight:bold;}
+h2
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:2;
+	font-size:18.0pt;
+	font-family:Times;
+	font-weight:bold;}
+h3
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:3;
+	font-size:13.5pt;
+	font-family:Times;
+	font-weight:bold;}
+p
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+tt {}
+table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body bgcolor="white" lang="EN-US" style="tab-interval:.5in">
+
+<div class="Section1">
+
+<h1 align="center" style="text-align:center"><span style="color:blue">CS 564</span></h1>
+
+<h2 align="center" style="text-align:center"><span style="color:blue">The Minirel
+I/O Layer</span></h2>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt"><span style="font-family:&quot;Times New Roman&quot;">The lowest layer<span style="mso-spacerun: yes">&nbsp; </span>of the Minirel database systems is the
+I/O layer.<span style="mso-spacerun: yes">&nbsp; </span>This layer allows the
+upper level of the system to create/destroy files, allocate/deallocate pages
+within a file and to read and write pages of a file. This layer consists of two
+classes: a file (<tt>class File)</tt> and a database (<tt>class DB)</tt> class.
+Let us start with a description of the DB class. We will&nbsp; provide you with
+an implementation of this layer.<o:p></o:p></span></p>
+
+<p><tt><span style="font-family:Courier">class DB {</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;public:</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;
+DB();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// initialize open file table</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;
+~DB();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// clean up any remaining open files</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; const Status createFile(const
+string &amp; fileName) const;</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// create a new file</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status destroyFile(const string
+&amp; fileName) const;</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// destroy a file release all space</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status openFile(const string
+&amp; fileName, File* &amp; file);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// open a file</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status closeFile(File*
+file);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// close a file</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;private:</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; OpenFileHashTbl&nbsp;&nbsp; openFiles;</span></tt>
+<br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// hash table mapping files to file handles</span></tt> <br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">The task of the DB class is to
+maintain a table of all files that are open. Each file corresponds to a
+relation (or an index) and is implemented as an OS (UNIX) file. If a file that
+has already been opened (possibly by another query),&nbsp; then the DB class
+detects this (by looking in the <tt>openFiles</tt> table) and just returns the
+file handle (a pointer of type File*) without actually opening the UNIX file
+again. In this way (and in other similar situations that you will encounter
+later) the DBMS can maintain tight control over the objects that it uses. <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">The following is a description
+of what each method in the DB class does. <o:p></o:p></span></p>
+
+<p><b>const Status createFile(const string &amp; fileName) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Creates a new UNIX file called <tt>fileName</tt>
+in the current working directory.&nbsp; Returns OK if no errors occurred,
+BADFILE if fileName is empty, FILEEXISTS if a file with this name already
+exists and UNIXERR if a Unix error occurred. <o:p></o:p></span></p>
+
+<p><b>const Status destroyFile(const string &amp; fileName) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Destroys the file named&nbsp; <tt>fileName.</tt>
+An open file cannot be destroyed.&nbsp; Returns OK if no errors occurred,
+BADFILE if fileName is empty, FILEOPEN if the file is open and UNIXERR if a
+Unix error occurred. <o:p></o:p></span></p>
+
+<p><b>const Status openFile(const string &amp; fileName, File* &amp; file)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Opens the file named fileName
+and returns a pointer to the corresponding <tt>File</tt> object. First checks
+if the file is already open. If so, then a pointer to the file object that has
+already been created is returned and a reference count (inside the File object)
+is incremented. Otherwise the UNIX file is actually opened and used to
+initialize a new File object. The fileName and the pointer to this File object
+are inserted into the openFiles hash table.&nbsp; Returns OK if no errors
+occurred, BADFILE if <tt>fileName </tt>is empty and UNIXERR if a Unix error
+occurred. <o:p></o:p></span></p>
+
+<p><b>const Status closeFile(File *file)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">This closes the file pointed to
+by <tt>file.</tt> If&nbsp; after decrementing, the reference count for the file
+becomes 0, the corresponding UNIX file is closed, the entry in the openFiles
+table removed and the file object is deleted. Returns OK if no errors occurred,
+BADFILEPTR if file is NULL and UNIXERR if a Unix error occurred. <o:p></o:p></span></p>
+
+<p><tt><span style="font-family:Courier">class File {</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; friend DB;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;public:</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; const Status
+allocatePage(int&amp; pageNo);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// allocate a new page</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status disposePage(const int
+pageNo);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// release space for the page</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status readPage(const int
+pageNo,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Page* pagePtr) const;</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// read page from file</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status writePage(const int
+pageNo,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+const Page* pagePtr);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// write page to file</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status getFirstPage(int&amp;
+pageNo) const;</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// return pageNo of first page</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;private:</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; File(const string &amp;
+fname);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //
+initialize file object</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;
+~File();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// deallocate file object</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; static const Status
+create(const string &amp; fileName);</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; static const Status destroy(const
+string &amp; fileName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; const Status open();</span></tt>
+<br>
+<tt><span style="font-family:Courier">&nbsp; const Status close();</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; const Status intread(const int
+pageNo,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Page* pagePtr) const;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // internal
+file read</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; const Status intwrite(const int
+pageNo,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+const Page* pagePtr);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // internal file
+write</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp; string
+fileName;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// The name of the file</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; int
+openCnt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// # times file has been opened</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp; int
+unixFile;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// unix file stream for file</span></tt> <br>
+<tt><span style="font-family:Courier">};</span></tt> <br>
+&nbsp; <o:p></o:p></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">The File class implements the
+DBMS abstraction of a File by providing a wrapper around the file system
+facilities provided by the OS.&nbsp; Many of the functions of this class (the
+private ones) are to be called only by the DB class and should not be called
+directly by the upper layers (which should use only the public methods).&nbsp;
+Hence the DB class is a <i>friend </i></span><span style="font-family:&quot;Times New Roman&quot;">of
+the File class. A (somewhat strange) example of this are the constructor and
+destructor methods of the File class which are private because a File object
+can only be created and destroyed by a DB object. The main thing that you
+should remember is that a File should never be constructed, destructed,
+created, destroyed, opened or closed directly.&nbsp; These should only be done
+by calling the appropriate functions of the DB class. This is an example of how
+a well-designed DBMS is implemented in terms of <i>layers.</i></span><span style="font-family:&quot;Times New Roman&quot;"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">We now describe the public
+methods of the File class. As a good object-oriented&nbsp; programmer, that is
+the only part of the File class that you should really be concerned with. <o:p></o:p></span></p>
+
+<p><b>const Status allocatePage(int &amp; pageNo)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Allocates a disk page for the
+current file and returns the page number in <tt>pageNo</tt>. Returns OK if no
+errors occurred and UNIXERR if a UNIX error occurred. <o:p></o:p></span></p>
+
+<p><b>const Status disposePage(const int pageNo)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Releases the page <tt>pageNo</tt>.
+This page is added to the free list. Returns OK if no errors occurred,
+BADPAGENO if pageNo is not a valid page and UNIXERR if there is a Unix error. <o:p></o:p></span></p>
+
+<p><b>const Status readPage(const int pageNo, Page* pagePtr) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Reads page pageNo from disk into
+the memory address specified by <tt>pagePtr</tt>. Returns OK if no errors
+occurred, BADPAGENO if pageNo is not a valid page, BADPAGEPTR if pagePtr is not
+a valid address and UNIXERR if there is a Unix error. <o:p></o:p></span></p>
+
+<p><b>const Status writePage(const int pageNo, const Page* pagePtr) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Writes page pageNo from the
+address specified by pagePtr to disk. Returns OK if no errors occurred,
+BADPAGENO if pageNo is not a valid page, BADPAGEPTR if pagePtr is not a valid
+address and UNIXERR if there is a Unix error. <o:p></o:p></span></p>
+
+<p><b>const Status getFirstPage(int&amp; pageNo) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Returns the (physical) page
+number of the first page of the file. This will be useful in the second part of
+the project.&nbsp; Returns OK if no errors occurred, UNIXERR if a Unix error
+occurred. <o:p></o:p></span></p>
+
+<p><span style="font-family:&quot;Times New Roman&quot;">Both the DB and the File class
+can be found in the files db.C and db.h </span><br>
+&nbsp; <o:p></o:p></p>
+
+<h3>Error Handling</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt"><span style="font-family:&quot;Times New Roman&quot;">We have defined a class called Error in
+the files error.h and error.C. You can create an instance of this class (e.g.
+Error err;) and then print error messages from any method of any class by
+invoking err.print(status). As you develop new classes you should add new error
+codes and messages in the Error class.&nbsp; Be sure to check the return codes
+of each function that you call and make sure that all functions return some
+status. ALL error messages should be printed using the Error class. <o:p></o:p></span></p>
+
+</div>
+<hr>
+
+
+
+</body></html>

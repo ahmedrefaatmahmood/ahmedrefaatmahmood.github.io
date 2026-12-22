@@ -1,0 +1,980 @@
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta name=Title content="CS 564: Project Stage 3 – Dual-Policy Buffer Manager &amp; Evaluation">
+<meta name=Keywords content="">
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="stage3_files/filelist.xml">
+<link rel=Edit-Time-Data href="stage3_files/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>CS 564: Project Stage 3 – Dual-Policy Buffer Manager &amp; Evaluation</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>David DeWitt</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>David DeWitt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:LastPrinted>2007-02-12T15:09:00Z</o:LastPrinted>
+  <o:Created>2007-02-13T01:59:00Z</o:Created>
+  <o:LastSaved>2007-02-13T01:59:00Z</o:LastSaved>
+  <o:Pages>3</o:Pages>
+  <o:Words>2386</o:Words>
+  <o:Characters>13602</o:Characters>
+  <o:Company>University of Wisconsin</o:Company>
+  <o:Lines>113</o:Lines>
+  <o:Paragraphs>27</o:Paragraphs>
+  <o:CharactersWithSpaces>16704</o:CharactersWithSpaces>
+  <o:Version>11.768</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:Zoom>125</w:Zoom>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:"Times New Roman";
+	panose-1:0 2 2 6 3 5 4 5 2 3;
+	mso-font-charset:0;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:50331648 0 0 0 1 0;}
+@font-face
+	{font-family:"Courier New";
+	panose-1:0 2 7 3 9 2 2 5 2 4;
+	mso-font-charset:0;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:50331648 0 0 0 1 0;}
+@font-face
+	{font-family:Wingdings;
+	panose-1:0 5 2 1 2 1 8 4 8 7;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 0 256 0 -2147483648 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;
+	color:black;}
+h1
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:1;
+	font-size:24.0pt;
+	font-family:Times;
+	color:black;
+	mso-font-kerning:18.0pt;
+	font-weight:bold;}
+h2
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:2;
+	font-size:18.0pt;
+	font-family:Times;
+	color:black;
+	font-weight:bold;}
+h3
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:3;
+	font-size:12.0pt;
+	font-family:Times;
+	color:black;
+	font-weight:normal;}
+h4
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:4;
+	font-size:12.0pt;
+	font-family:Times;
+	color:black;
+	font-weight:bold;}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	tab-stops:center 3.0in right 6.0in;
+	font-size:10.0pt;
+	font-family:Times;
+	color:black;}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+	{mso-style-next:Normal;
+	margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:Times;
+	color:black;}
+a:link, span.MsoHyperlink
+	{color:#0000EE;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:#551A8B;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;
+	color:black;}
+tt {}
+table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:Times;
+	color:windowtext;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-even-footer:url(":stage3_files:header.htm") ef1;
+	mso-footer:url(":stage3_files:header.htm") f1;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+@list l0
+	{mso-list-id:787622824;
+	mso-list-type:hybrid;
+	mso-list-template-ids:430636302 -1318931620 1851541720 -282183342 1906185992 389312444 414607136 -1679159258 -429883212 -225525322;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-size:10.0pt;
+	font-family:Symbol;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body bgcolor=white lang=EN-US link="#0000ee" vlink="#551a8b" style='tab-interval:
+.5in'>
+
+<div class=Section1>
+
+<p class=MsoNormal align=center style='margin:0in;margin-bottom:.0001pt;
+text-align:center'><span style='font-size:18.0pt'><b>CS 564<span
+style="mso-spacerun: yes">&nbsp; </span><o:p></o:p></b></span></p>
+
+<p class=MsoNormal align=center style='margin:0in;margin-bottom:.0001pt;
+text-align:center'><span style='font-size:18.0pt'><b>Project Stage 3 –
+The Buffer Manager<o:p></o:p></b></span></p>
+
+<p style='margin:0in;margin-bottom:.0001pt'>&nbsp; &nbsp; </p>
+
+<h4>Introduction</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>Part 3 of the
+project involves implementing a buffer manager for your database
+system, henceforth called "Minirel". A database <b>buffer pool</b><span style='font-weight:normal'> is an
+array of fixed-sized memory buffers called </span><b>frames</b><span
+style='font-weight:normal'> that are used to hold database pages (also called
+disk blocks) that have been read from disk into memory.<span
+style="mso-spacerun: yes">&nbsp;&nbsp; </span>A page is the unit of transfer
+between the disk and the buffer pool residing in main memory.<span
+style="mso-spacerun: yes">&nbsp; </span>Most modern database systems use a page
+size of at least 8,192 bytes.<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;
+</span>Another important thing to note is that a database page in memory is an
+exact copy of the corresponding page on disk when it is first read in.<span
+style="mso-spacerun: yes">&nbsp;&nbsp; </span>Once a page has been read from
+disk to the buffer pool, the DBMS software can update information stored on the
+page, causing the copy in the buffer pool to be different from the copy on
+disk.<span style="mso-spacerun: yes">&nbsp; </span>Such pages are termed “</span><b>dirty</b><span
+style='font-weight:normal'>”.</span></p>
+
+<p>Since the database on disk itself is usually about 100 times larger than
+amount of main memory available on a machine, only a subset of the database
+pages can fit in memory at any given time.&nbsp; The buffer manager is used to
+control which pages are memory resident. Whenever the buffer manager receives a
+request for a data page, the buffer manager must check to see whether the
+requested page is already in the one of the frames that constitute the buffer
+pool. If so, the buffer manager simply returns a pointer to the page. If not,
+the buffer manager frees a frame (possibly by writing to disk the page it contains
+if the page is dirty) and then reads in the requested page from disk into the
+frame that has been freed. </p>
+
+<p>Before reading further you should first read the documentation that
+describes the I/O layer of Minirel so that you understand its
+capabilities.<span style="mso-spacerun: yes">&nbsp; </span>In a nutshell the
+I/O layer provides an object-oriented interface to the Unix file with methods
+to open and close files and to read/write pages of a file.<span
+style="mso-spacerun: yes">&nbsp; </span>For now, the key thing you need to know
+is that opening a file (by passing in a character string name) returns a
+pointer to an object of type File.<span style="mso-spacerun: yes">&nbsp;&nbsp;
+</span>This class has methods to read and write pages of the File.<span
+style="mso-spacerun: yes">&nbsp; </span>You will use these methods to move
+pages between the disk and the buffer pool.</p>
+
+<h4>Buffer Replacement Policies and the Clock Algorithm</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>There are many ways
+of deciding which page to replace when a free frame is needed. Commonly used
+policies in operating systems are FIFO, MRU and LRU. Even though LRU is one of
+the most commonly used policies it has high overhead and is not the best
+strategy to use in a number of common cases that occur in database systems.
+Instead, many systems use the <i>clock</i><span style='font-style:normal'>
+algorithm that approximates LRU behavior and is much faster.</span></p>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>Figure 1
+illustrates the execution of the clock algorithm.<span style="mso-spacerun:
+yes">&nbsp;&nbsp; </span>Each square box corresponds to a frame in the buffer
+pool.<span style="mso-spacerun: yes">&nbsp; </span>Assume that the buffer pool
+contains NUMBUFS frames, numbered 0 to NUMBUFS-1.<span style="mso-spacerun:
+yes">&nbsp; </span>Conceptually, all the frames in the buffer pool are arranged
+in a circular list. Associated with each frame is a bit termed the <i>refbit.</i><span
+style='font-style:normal'> Each time a page in the buffer pool is accessed (via
+a readPage() call to the buffer manager) the refbit of the corresponding frame
+is set to </span><i>true</i><span style='font-style:normal'>. At any point in
+time the clock hand (an integer whose value is between 0 and NUMBUFS - 1) is
+advanced (using modular arithmetic so that it does not go past NUMBUFS - 1) in
+a clockwise fashion. For each frame that the clockhand goes past, the refbit is
+examined and then cleared. If the bit had been set, the corresponding frame has
+been referenced &quot;recently&quot; and is not replaced. On the other hand, if
+the refbit is </span><i>false</i><span style='font-style:normal'>, the page is
+selected for replacement (assuming it is not pinned – pinned pages are
+discussed below). If the selected buffer frame is </span><i>dirty</i><span
+style='font-style:normal'> (ie. it has been modified), the page currently
+occupying the frame is written back to disk. Otherwise the frame is just </span><i>cleared</i><span
+style='font-style:normal'> (using the clear() function) and a new page from
+disk is read in to that location. The details of the algorithm is given below.</span></p>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'><!--[if gte vml 1]><v:shapetype
+ id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+ path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:234pt;
+ height:194pt'>
+ <v:imagedata src="stage3_files/image001.jpg" o:title="buffer"/>
+</v:shape><![endif]--><![if !vml]><img width=468 height=388
+src="stage3_files/image002.jpg" alt="AppleMark&#13;" v:shapes="_x0000_i1025"><![endif]></p>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'><span
+style="mso-spacerun:
+yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></p>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt;text-indent:.5in'><span
+style="mso-spacerun:
+yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>Figure 1</b></p>
+
+<p class=MsoNormal><!--[if gte vml 1]><v:shape id="_x0000_i1026" type="#_x0000_t75"
+ style='width:184pt;height:389pt'>
+ <v:imagedata src="stage3_files/image003.jpg" o:title="clock"/>
+</v:shape><![endif]--><![if !vml]><img width=300 height=570
+src="stage3_files/image004.jpg" alt="AppleMark&#13;" v:shapes="_x0000_i1026"><![endif]></p>
+
+<p class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<h4>Policy 2: Enhanced Second-Chance (Modified Clock) Algorithm</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>The original
+implementation described above uses the standard Clock algorithm. This project
+also supports an alternative replacement policy called the <b>Enhanced
+Second-Chance (Modified Clock) algorithm</b>. The enhanced policy considers
+both the reference bit (<tt>refbit</tt>) and the dirty bit (<tt>dirty</tt>)
+when choosing a frame. Its purpose is to prefer pages that have not been
+referenced recently and that can be replaced without a disk write.</p>
+
+<p>The enhanced policy uses the same circular buffer pool, clock hand, frame
+metadata, and pinning rules described above. Each frame is classified using
+its <tt>(refbit, dirty)</tt> values:</p>
+
+<table border=1 cellspacing=0 cellpadding=5 width="100%" style='border-collapse:collapse'>
+<tr><td><b>Class</b></td><td><b>Meaning</b></td><td><b>Priority</b></td></tr>
+<tr><td>(0, 0)</td><td>Not recently referenced and clean</td><td>Highest</td></tr>
+<tr><td>(0, 1)</td><td>Not recently referenced and dirty</td><td>Second</td></tr>
+<tr><td>(1, 0)</td><td>Recently referenced and clean</td><td>Third</td></tr>
+<tr><td>(1, 1)</td><td>Recently referenced and dirty</td><td>Lowest</td></tr>
+</table>
+
+<p><b>Enhanced Second-Chance search procedure</b></p>
+
+<p><b>Pass 1:</b> Sweep the circular buffer, starting at the current clock hand,
+looking for an unpinned frame whose <tt>(refbit, dirty)</tt> values are
+<tt>(0, 0)</tt>. Do not change reference bits during this pass. If such a
+frame is found, select it.</p>
+
+<p><b>Pass 2:</b> If Pass 1 does not find a candidate, sweep the circular buffer
+again looking for an unpinned frame with values <tt>(0, 1)</tt>. As frames are
+examined during this scan, clear their reference bits. If a matching frame is
+found, select it.</p>
+
+<p><b>Pass 3 (fallback):</b> If neither of the first two passes finds a
+candidate, repeat the search. The reference bits cleared during Pass 2 allow
+previously referenced frames to become eligible. Continue to respect pin
+counts and the circular ordering until an eligible frame is found or the
+buffer manager determines that all frames are pinned.</p>
+
+<p>Pinned frames must never be selected for replacement. If the selected frame
+is dirty, write its page to disk before reusing the frame. As with the standard
+Clock algorithm, remove the old page's entry from the hash table when required
+before assigning the frame to another page. The existing buffer-manager
+interfaces and frame descriptors are used; this policy does not require a
+change to <tt>buf.h</tt>.</p>
+
+<h4>Selecting the Replacement Policy at Compile Time</h4>
+
+<p>Both replacement algorithms must be implemented in the same
+<tt>buf.C</tt> file. The algorithm is selected at compile time using the C++
+preprocessor macro <tt>ENHANCED_CLOCK</tt>. The standard Clock algorithm remains
+the default when the macro is not defined.</p>
+
+<pre>
+const Status BufMgr::allocBuf(int &amp;frame)
+{
+#ifdef ENHANCED_CLOCK
+    // Enhanced Second-Chance implementation
+#else
+    // Standard Clock implementation (default)
+#endif
+}
+</pre>
+
+<p>The <tt>#ifdef ENHANCED_CLOCK</tt> directive causes the compiler to include
+the enhanced implementation when the macro is defined. Otherwise, the standard
+Clock implementation is compiled. Do not define <tt>ENHANCED_CLOCK</tt>
+permanently inside the source file; control it using the compiler flag.</p>
+
+<p><b>Important implementation requirements</b></p>
+
+<p style='margin-left:.5in'>a) Standard Clock must be used by default when
+<tt>ENHANCED_CLOCK</tt> is not defined.<br>
+b) Do not permanently define <tt>ENHANCED_CLOCK</tt> in the source code.<br>
+c) Both algorithms must work with the existing <tt>BufMgr</tt> interface;
+do not modify <tt>buf.h</tt>.<br>
+d) The autograder will compile and test the submission both with and without
+the <tt>ENHANCED_CLOCK</tt> flag.<br>
+e) Submit one <tt>buf.C</tt> file containing both implementations.</p>
+
+<h4>Compiling and Testing Both Replacement Policies</h4>
+
+<p>Use the provided Makefile and run the commands from the project directory.</p>
+
+<p><b>Standard Clock (default):</b></p>
+<pre>
+make clean
+make
+./testbuf
+</pre>
+
+<p><b>Enhanced Second-Chance:</b></p>
+<pre>
+make clean
+make CXXFLAGS="-g -Wall -DENHANCED_CLOCK"
+./testbuf
+</pre>
+
+<p>The <tt>-DENHANCED_CLOCK</tt> compiler flag defines the macro and selects
+the Enhanced Second-Chance implementation. The provided <tt>testbuf</tt>
+program can be used to check general correctness under either policy. Passing
+the provided tests alone does not guarantee that the enhanced replacement
+behavior is correct; develop additional tests that check candidate priority,
+reference-bit handling, dirty-page writes, circular wraparound, and pinned
+frames.</p>
+
+<h4>Comparison of the Two Replacement Policies</h4>
+
+<table border=1 cellspacing=0 cellpadding=5 width="100%" style='border-collapse:collapse'>
+<tr><td><b>Feature / Aspect</b></td><td><b>Standard Clock</b></td><td><b>Enhanced Second-Chance</b></td></tr>
+<tr><td>Bits considered</td><td>Reference bit (<tt>refbit</tt>)</td><td>Reference bit (<tt>refbit</tt>) and dirty bit (<tt>dirty</tt>)</td></tr>
+<tr><td>Candidate selection</td><td>Selects the first unpinned frame encountered with <tt>refbit = 0</tt>.</td><td>Prioritizes unpinned frames in the order (0, 0), then (0, 1), while clearing reference bits during the specified scan.</td></tr>
+<tr><td>Disk write overhead</td><td>Can select a dirty page even when a clean page is available elsewhere in the pool.</td><td>Prefers clean, unreferenced pages to reduce disk writes.</td></tr>
+<tr><td>Search behavior</td><td>Clock sweep; referenced frames have their reference bits cleared and receive a second chance.</td><td>Multiple passes based on reference and dirty bits.</td></tr>
+<tr><td>Implementation complexity</td><td>Low</td><td>Moderate</td></tr>
+</table>
+
+<p>The enhanced policy changes only how <tt>allocBuf()</tt> chooses a victim
+frame. The remaining buffer-manager responsibilities described in this
+assignment—including page I/O, hash-table maintenance, pin counts, and dirty
+page handling—still apply.</p>
+
+<h4>The Structure of the Buffer Manager</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>The Minirel buffer
+manager uses three C++ classes:<span style="mso-spacerun: yes">&nbsp;
+</span>BufMgr, BufDesc,<span style="mso-spacerun: yes">&nbsp; </span>and
+BufHashTbl. There will be <b>one</b><span style='font-weight:normal'> instance
+of the BufMgr class.&nbsp; A key component of this class will be the actual
+buffer pool which consists of an array of NUMBUFS frames,<span
+style="mso-spacerun: yes">&nbsp; </span>each the size of a database
+page.&nbsp;&nbsp;<span style="mso-spacerun: yes">&nbsp; </span>In addition to
+this array, the BufMgr instance also contains an array of NUMBUFS instances of
+the BufDesc class which are used to describe the state of each frame in the
+buffer pool.<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>A hash table is
+used to keep track of which pages are currently resident in the buffer
+pool.<span style="mso-spacerun: yes">&nbsp; </span>This hash table is<span
+style="mso-spacerun: yes">&nbsp; </span>implemented by an instance of the
+BufHashTbl class. This instance will be a private data member of the BufMgr
+class.&nbsp; These classes are described in detail below. </span></p>
+
+<p><b>The BufHashTbl Class</b><span style='font-weight:normal'> </span></p>
+
+<p>The BufHashTbl class is used to map file and page numbers to buffer pool
+frames and is implemented using chained bucket hashing.&nbsp;<span
+style="mso-spacerun: yes">&nbsp;&nbsp; </span>We have provided an
+implementation of this class for your use.</p>
+
+<p>The structure of each hash table entry is (here it is ok to use a struct
+instead of a class): </p>
+
+<p class=MsoNormal><tt><span style='font-family:Courier'>struct hashBucket {</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; File* file; // pointer
+to a file object (more on this below)</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; int pageNo; // page
+number within a file</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; int frameNo; // frame
+number of page in the buffer pool</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; hashBucket* next; //
+next bucket in the chain</span></tt><br>
+<tt><span style='font-family:Courier'>};</span></tt> </p>
+
+<p>Here is the definition for the hash table. </p>
+
+<p><tt><span style='font-family:Courier'>class BufHashTbl</span></tt><br>
+<tt><span style='font-family:Courier'>{</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp; private:</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; hashBucket**&nbsp; ht;
+// pointer to actual hash table<br>
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>int HTSIZE;</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; int hash(const File*
+file, const int pageNo);</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// returns a value between 0 and HTSIZE-1</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp; public:</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; BufHashTbl(int
+htSize); // constructor</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; ~BufHashTbl(); //
+destructor</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // insert entry
+into hash table mapping (file,pageNo) to frameNo;</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // returns OK or
+HASHTBLERROR if an error occurred</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; Status insert(const
+File* file, const int pageNo, const int frameNo);</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // Check if
+(file,pageNo) is currently in the buffer pool (ie. in</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // the hash
+table.&nbsp; If so, return the corresponding frameNo via the frameNo</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // parameter.&nbsp;
+Else, return HASHNOTFOUND</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; Status lookup(const
+File* file, const int pageNo, int&amp; frameNo);</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // remove entry
+(file,pageNo) from hash table. Return OK if</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; // page was
+found.&nbsp; Else return HASHTBLERROR</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; Status remove(const
+File* file, const int pageNo);</span></tt><br>
+<tt><span style='font-family:Courier'>};</span></tt> </p>
+
+<p><b>const Status insert(File* file, const int pageNo, const int frameNo)</b><span
+style='font-weight:normal'> </span></p>
+
+<p>Inserts a new entry into the hash table mapping file and pageNo to frameNo.
+Returns HASHTBLERROR if the entry already exists and OK otherwise. </p>
+
+<p><b>const Status lookup(File* file, const int pageNo, int &amp; frameNo)
+const</b><span style='font-weight:normal'> </span></p>
+
+<p>Finds the frameNo that is obtained by hashing file and pageNo. Returns
+HASHNOTFOUND if entry is not found and OK otherwise. <br>
+&nbsp; <br>
+<b>const Status remove(File* file, const int pageNo)</b><span style='font-weight:
+normal'> </span></p>
+
+<p>Removes the entry obtained by hashing file and pageNo. Returns HASHTBLERROR
+if entry is not found, OK otherwise. </p>
+
+<h4>The BufDesc Class</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>The BufDesc class
+is used to keep track of the state of each frame in the buffer pool. </p>
+
+<p class=MsoNormal><tt><span style='font-family:Courier'>class BufDesc {</span></tt>
+<br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp; friend class BufMgr;</span></tt>
+<br>
+<tt><span style='font-family:Courier'>private:</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; File*
+file;&nbsp;&nbsp;&nbsp;&nbsp; // pointer to file object</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; int&nbsp;&nbsp;
+pageNo;&nbsp;&nbsp; // page within file</span></tt> <br>
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp; </span><tt><span
+style='font-family:Courier'>int&nbsp;&nbsp; frameNo;&nbsp;&nbsp; // buffer pool
+frame number</span></tt><br>
+<tt><span style='font-family:Courier'>&nbsp; int&nbsp;&nbsp;
+pinCnt;&nbsp;&nbsp; // number of times this page has been pinned</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; bool
+dirty;&nbsp;&nbsp;&nbsp;&nbsp; // true if dirty;&nbsp; false otherwise</span></tt>
+<br>
+<tt><span style='font-family:Courier'>&nbsp; bool
+valid;&nbsp;&nbsp;&nbsp;&nbsp; // true if page is valid</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; bool refbit;&nbsp;&nbsp;&nbsp; //
+has this buffer frame been referenced recently?</span></tt> </p>
+
+<p class=MsoNormal><tt><span style='font-family:Courier'>&nbsp; void Clear()
+{&nbsp; // initialize buffer frame for a new user</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+pinCnt = 0;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+file = NULL;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+pageNo = -1;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+dirty = refbit = false;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+valid = false;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; };</span></tt> </p>
+
+<p class=MsoNormal><tt><span style='font-family:Courier'>&nbsp; void Set(File*
+filePtr, int pageNum) {</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; file =
+filePtr;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; pageNo =
+pageNum;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; pinCnt =
+1;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; dirty =
+false;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; refbit =
+true;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; valid =
+true;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; }</span></tt> </p>
+
+<p class=MsoNormal><tt><span style='font-family:Courier'>&nbsp; BufDesc() {</span></tt>
+<br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Clear();</span></tt>
+<br>
+<tt><span style='font-family:Courier'>&nbsp; }</span></tt> <br>
+<tt><span style='font-family:Courier'>};</span></tt> </p>
+
+<p>First notice that all attributes of the BufDesc class are private and that
+the BufMgr class is defined to be a friend. While this may seem strange, this
+approach restricts access to only the BufMgr class. The alternative (making
+everything public) open up access too far. </p>
+
+<p>The purpose of most of the attributes of the BufDesc class should be pretty
+obvious. The <tt><span style='font-family:Courier'>dirty</span></tt> bit, if
+true indicates that the page is dirty (i.e. has been updated) and thus must be
+written to disk before the frame is used to hold another page. The <tt><span
+style='font-family:Courier'>pinCnt</span></tt> indicates how many times the
+page has been pinned. The <tt><span style='font-family:Courier'>refbit</span></tt>
+is used by the clock algorithm. The <tt><span style='font-family:Courier'>valid</span></tt>
+bit is used to indicate whether the frame contains a valid page. You do not
+HAVE to implement any methods in this class. However you are free to augment it
+in any way if you wish to do so. <br>
+&nbsp; </p>
+
+<h4>The BufMgr Class</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>The BufMgr class is
+the heart of the buffer manager. This is where you actually have to do some
+work.</p>
+
+<p><tt><span style='font-family:Courier'>class BufMgr</span></tt> <br>
+<tt><span style='font-family:Courier'>{</span></tt> <br>
+<tt><span style='font-family:Courier'>private:</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; unsigned int&nbsp;&nbsp;
+clockHand;&nbsp; // clock hand for clock algorithm</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; BufHashTbl&nbsp;&nbsp;&nbsp;&nbsp;
+hashTable;&nbsp; // hash table mapping (File, page)</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// to frame number</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;
+BufDesc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *bufTable;&nbsp; // vector of
+status info, 1 per page</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; unsigned int&nbsp;&nbsp;
+numBufs;&nbsp;&nbsp;&nbsp; // Number of pages in buffer pool</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;
+BufStats&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bufStats;&nbsp;&nbsp; //
+Statistics about buffer pool usage</span></tt> <br>
+&nbsp; </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp; const Status allocBuf(int &amp;
+frame);&nbsp;&nbsp; // allocate a free</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// frame using the clock algorithm</span></tt> <br>
+<tt><span style='font-family:Courier'>public:</span></tt><br>
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span><tt><span
+style='font-family:Courier'>Page&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*bufPool;&nbsp;&nbsp; // actual buffer pool</span></tt> <br>
+<br>
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span><tt><span
+style='font-family:Courier'>BufMgr(const int bufs);</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; ~BufMgr();</span></tt> </p>
+
+<p><span style="mso-spacerun: yes">&nbsp;</span><tt><span style='font-family:
+Courier'><span style="mso-spacerun: yes">&nbsp;</span>void advanceClock()<br>
+<span style="mso-spacerun: yes">&nbsp; </span>{<span style="mso-spacerun:
+yes">&nbsp; </span><br>
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp; </span>clockHand =
+(clockHand + 1) % numBufs;<br>
+<span style="mso-spacerun: yes">&nbsp; </span>} </span></tt></p>
+
+<p><tt><span style='font-family:Courier'>&nbsp; const Status readPage(File*
+file, const int PageNo, Page*&amp; page);</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp; const Status unPinPage(File*
+file, const int PageNo,</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+const bool dirty);</span></tt> </p>
+
+<p><tt><span style='font-family:Courier'>&nbsp; const Status allocPage(File*
+file, int&amp; PageNo, Page*&amp; page);</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp;</span></tt> <br>
+<tt><span style='font-family:Courier'>&nbsp; const Status flushFile(File*
+file);</span></tt> <br>
+<tt><span style='font-family:Courier'>};</span></tt> <br>
+&nbsp; <br>
+&nbsp;<br>
+<b>BufMgr(const int bufs)</b><span style='font-weight:normal'> <br>
+</span><b>&nbsp;</b><span style='font-weight:normal'> <br>
+This is the class constructor.<span style="mso-spacerun: yes">&nbsp;
+</span>Allocates an array for the buffer pool with bufs page frames and a
+corresponding BufDesc table. The way things are set up all frames will be in
+the clear state when the buffer pool is allocated. The hash table will also
+start out in an empty state.<span style="mso-spacerun: yes">&nbsp;&nbsp;
+</span>We have provided the constructor.</span></p>
+
+<p><b>~BufMgr()</b><span style='font-weight:normal'> </span></p>
+
+<p>Flushes out all dirty pages and deallocates the buffer pool and the BufDesc
+table. </p>
+
+<p><b>const Status allocBuf(int &amp; frame)</b><span style='font-weight:normal'>
+</span></p>
+
+<p>Allocates a free frame using the clock algorithm; if necessary, writing a
+dirty page back to disk. Returns BUFFEREXCEEDED if all buffer frames are
+pinned, UNIXERR if the call to the I/O layer returned an error when a dirty
+page was being written to disk and OK otherwise.<span style="mso-spacerun:
+yes">&nbsp; </span>This private method will get called by the readPage() and
+allocPage() methods described below.</p>
+
+<p>Make sure that if the buffer frame allocated has a valid page in it, that
+you remove the appropriate entry from the hash table.</p>
+
+<p><b>const Status readPage(File* file, const int PageNo, Page*&amp; page)</b><span
+style='font-weight:normal'> </span></p>
+
+<p>First check whether the page is already in the buffer pool by invoking the
+lookup() method on the hashtable to get a frame number.<span
+style="mso-spacerun: yes">&nbsp; </span>There are two cases to be handled
+depending on the outcome of the lookup() call:</p>
+
+<p>Case 1) Page is <u>not</u> in the buffer pool.<span style="mso-spacerun:
+yes">&nbsp; </span>Call allocBuf() to allocate a buffer frame and then call the
+method file-&gt;readPage() to read the page from disk into the buffer pool
+frame. Next, insert the page into the hashtable. Finally, invoke Set() on the
+frame to set it up properly. Set() will leave the pinCnt for the page set to
+1.<span style="mso-spacerun: yes">&nbsp; </span>Return a pointer to the frame
+containing the page via the page parameter. </p>
+
+<p>Case 2)<span style="mso-spacerun: yes">&nbsp; </span>Page is in the buffer
+pool.<span style="mso-spacerun: yes">&nbsp; </span>In this case set the
+appropriate refbit, increment the pinCnt for the page, and then return a
+pointer to the frame containing the page via the page parameter.</p>
+
+<p>Returns OK if no errors occurred, UNIXERR if a Unix error occurred,
+BUFFEREXCEEDED if all buffer frames are pinned, HASHTBLERROR if a hash table
+error occurred. </p>
+
+<p><b>const Status unPinPage(File* file, const int PageNo, const bool dirty)</b><span
+style='font-weight:normal'> </span></p>
+
+<p>Decrements the pinCnt of the frame containing (file, PageNo) and, if dirty
+== true, sets the dirty bit.<span style="mso-spacerun: yes">&nbsp; </span>Returns
+OK if no errors occurred, HASHNOTFOUND if the page is not in the buffer pool
+hash table, PAGENOTPINNED if the pin count is already 0. </p>
+
+<p><b>const Status allocPage(File* file, int&amp; PageNo, Page*&amp; page)</b><span
+style='font-weight:normal'> </span></p>
+
+<p>This call is kind of weird.<span style="mso-spacerun: yes">&nbsp; </span>The
+first step is to to allocate an empty page in the specified file by invoking
+the file-&gt;allocatePage() method. This method will return the page number of
+the newly allocated page.<span style="mso-spacerun: yes">&nbsp; </span>Then
+allocBuf() is called to obtain a buffer pool frame.<span style="mso-spacerun:
+yes">&nbsp; </span>Next, an entry is inserted into the hash table and Set() is
+invoked on the frame to set it up properly.<span style="mso-spacerun:
+yes">&nbsp; </span>The method returns both the page number of the newly
+allocated page to the caller via the pageNo parameter and a pointer to the
+buffer frame allocated for the page via the page parameter. Returns OK if no
+errors occurred, UNIXERR if a Unix error occurred, BUFFEREXCEEDED if all buffer
+frames are pinned and HASHTBLERROR if a hash table error occurred.<span
+style="mso-spacerun: yes">&nbsp; </span><b><o:p></o:p></b></p>
+
+<p><b><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></b></p>
+
+<p><b><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></b></p>
+
+<p><b>const Status flushFile(File* file)</b><span style='font-weight:normal'> </span></p>
+
+<p>This method will be called by DB::closeFile() when all instances of a file
+have been closed (in which case all pages of the file should have been
+unpinned). flushFile() should scan bufTable for pages belonging to the
+file.<span style="mso-spacerun: yes">&nbsp; </span>For each page encountered it
+should:</p>
+
+<p style='margin-left:.5in'>a) if the page is dirty, call file-&gt;writePage()
+to flush the page to disk and then set the dirty bit for the page to false<br>
+b) remove the page from the hashtable (whether the page is clean or dirty)<br>
+c) invoke the Clear() method on the page frame.</p>
+
+<p>Returns OK if no errors occurred and PAGEPINNED if some page of the file is
+pinned. </p>
+
+<h4>Getting Started</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>Start by downloading
+  the Zip file for this stage <font color=red>(your instructor will give the precise instruction)</font>. 
+  <span style="mso-spacerun:
+yes">&nbsp; </span>Inside the Zip file you will find the following files: </p>
+
+<ul type=disc>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>makefile
+     - A make file. You can make the project by typing `make'.</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>buf.h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     - Class definitions for the buffer manager</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>buf.C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     - Skeleton implementations of the methods. <font color=red>You should provide the actual
+     implementations.</font></li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>bufHash.C<span
+     style="mso-spacerun: yes">&nbsp; </span>- Implementation of the buffer
+     pool hash table class.<span style="mso-spacerun: yes">&nbsp; </span>Do not
+     change.</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>db.h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     - Class definitions for the DB and File classes. You should not change
+     these</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>db.C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     - Implementations of the DB and File classes. You should not change these</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>page.C<span
+     style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>-<span
+     style="mso-spacerun: yes">&nbsp; </span>Implementation of the page
+     class.<span style="mso-spacerun: yes">&nbsp; </span>Do not change</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>page.h<span
+     style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>-<span
+     style="mso-spacerun: yes">&nbsp; </span>Class definition of the page
+     class. Do not change</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>error.h&nbsp;&nbsp;&nbsp;
+     - Error codes and error class definition</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>error.C&nbsp;&nbsp;
+     - Error class implementation</li>
+ <li class=MsoNormal style='mso-list:l0 level1 lfo1;tab-stops:list .5in'>testbuf.C
+     - Test driver. Feel free to augment this if you want.</li>
+</ul>
+
+<h4>Coding and Testing</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>We have defined
+this project in such a way that you can understand and reap the full benefits
+of object-oriented programming using C++. Your coding style should continue
+this by having well-defined classes and clean interfaces. Reverting to the C
+(procedural) style of programming is not recommended and will be penalized. The
+code should be well-documented. Each file should start with the names and
+student ids of the team members and should explain the purpose of the file.
+Each function should be preceded by a few lines of comments describing the
+function and explaining the input and output parameters and return values. </p>
+
+<!--
+<p>Testing for correctness involves more than just seeing if a few test cases
+produce the correct output. There are certain types of errors (memory errors
+and memory leaks) that usually surface after the system has been running for a
+longer period of time. You should use the <i>purify </i><span style='font-style:
+normal'>software to isolate such errors. This can be done by issuing the
+command &quot;make testbuf.pure&quot;. Then run &quot;testbuf.pure&quot;. You
+will get a listing of memory errors in your program. If you have programmed in
+Java you should keep in mind that C++ does not have automatic garbage
+collection, so each </span><i>new</i><span style='font-style:normal'> must
+ultimately be matched by a corresponding </span><i>delete</i><span
+style='font-style:normal'>. Otherwise all the memory in the system might be
+used up. Purify can be used to detect such &quot;memory leaks&quot; as well.
+Unfortunately STL contains a few memory errors of its own. To suppress them you
+should copy the .purify file that we have provided in the directory in which
+you run purify. </span></p>
+-->
+
+<h4>Handing In</h4>
+
+<p class=MsoNormal style='margin:0in;margin-bottom:.0001pt'>The current GitHub, file-format,
+  and Canvas submission requirements are provided in the <b>Software Engineering
+  &amp; Submission Requirements</b> section below. Follow those requirements.</p>
+
+</div>
+<hr>
+
+
+<h3>CS 564: Project Stage 3 – Dual-Policy Buffer Manager &amp; Evaluation</h3>
+
+<h4>Software Engineering &amp; Submission Requirements</h4>
+
+<h4>Version Control</h4>
+<p>Each project team must create one <b>private GitHub repository</b> for this
+assignment. All group members must have access to the repository and use it to
+collaborate and practice version control.</p>
+
+<p>Each group member must have commits in the repository that reflect their
+contributions to this project stage. Members may create individual branches,
+make their changes, and push and merge those changes with the main branch.</p>
+
+<p>Each project group has a name (for example, G1, G2, etc.). Find your group
+name by navigating to <b>People</b> on the CS 564 Canvas page.</p>
+
+<h4>Step 1: Create a GitHub Repository</h4>
+<p>Create a new <b>private</b> GitHub repository for your project group (one
+repository per team). Give all group members access. Use this repository for
+project collaboration and version control.</p>
+
+<h4>Step 2: Invite the TAs to Your Repository</h4>
+<p>You <b>MUST invite both TAs</b> to your GitHub repository as collaborators so
+the commit history can be reviewed. In your repository, navigate to
+<b>Settings → Collaborators → Add people</b> and invite both GitHub users:</p>
+<ol>
+  <li><b>qbush1</b></li>
+  <li><b>madmtang</b></li>
+</ol>
+<p><b>Failure to invite BOTH TAs will result in significant score reductions.</b>
+Double-check that both invitations have been sent.</p>
+
+<h4>Step 3: Prepare Your Submission Files</h4>
+<p>Create a directory named <b>G6</b>, replacing G6 with your actual group name.
+Place the following three files in that directory:</p>
+<ol>
+  <li><b>buf.C</b> – your group's completed buffer manager implementation. This
+  must be the single <tt>buf.C</tt> file containing both replacement policies.</li>
+  <li><b>G6.txt</b> – replace G6 with your actual group name. This text file must
+  contain:
+    <ol>
+      <li><b>GitHub Repository URL:</b> At the very top, include
+      <tt>Github Repository: &lt;Insert the URL here&gt;</tt>.</li>
+      <li><b>Group Members:</b> Full names and email addresses of all group
+      members.</li>
+      <li><b>Individual Contributions:</b> A description of what each member
+      contributed to this project stage.</li>
+    </ol>
+  </li>
+  <li><b>REPORT.md</b> – the written report describing the empirical evaluation
+  of both replacement policies.</li>
+</ol>
+<p>Each member's listed contributions must be consistent with that member's
+GitHub commit history. The commit history will be used to verify that all team
+members contributed.</p>
+
+<h4>Testing and Evaluation Report (REPORT.md)</h4>
+<p>Test the buffer manager's resilience against adversarial or injected workload
+sequences. Empirically evaluate both Standard Clock and Enhanced
+Second-Chance, and document the evaluation in <tt>REPORT.md</tt>. The provided
+<tt>testbuf</tt> program tests general correctness under either policy, but
+passing it does <b>not</b> guarantee that the Enhanced Second-Chance
+implementation is correct. Develop additional tests to verify the behavior of
+the new policy.</p>
+
+<h4>Step 4: Zip Your Submission</h4>
+<p>Compress your group directory into a single <tt>.zip</tt> file. For example,
+the submission for group G6 must have this structure:</p>
+<pre>G6.zip
+└── G6/
+    ├── buf.C
+    ├── G6.txt
+    └── REPORT.md</pre>
+
+<h4>Step 5: Submit on Canvas</h4>
+<p>Navigate to <b>Assignments → Project Stage 3</b> on Canvas and upload your
+group's <tt>.zip</tt> file. <b>Only ONE member per group should submit</b> the
+file.</p>
+
+<h4>Final Implementation Requirements Reminder</h4>
+<ul>
+  <li>Standard Clock is the default when <tt>ENHANCED_CLOCK</tt> is not defined.</li>
+  <li>Enhanced Second-Chance is selected by compiling with
+  <tt>-DENHANCED_CLOCK</tt>.</li>
+  <li>Do not permanently define <tt>ENHANCED_CLOCK</tt> inside the source code.</li>
+  <li>Both algorithms must work with the existing <tt>BufMgr</tt> interface;
+  do not modify the provided <tt>buf.h</tt>.</li>
+  <li>The autograder will compile and test the submission both with and without
+  the <tt>ENHANCED_CLOCK</tt> flag.</li>
+  <li>Submit only one <tt>buf.C</tt> containing both implementations.</li>
+</ul>
+
+</body>
+
+</html>

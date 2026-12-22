@@ -1,0 +1,706 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<!-- saved from url=(0080)https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/project-stage5.html -->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Title" content="Project Part 3">
+<meta name="Keywords" content="">
+
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="Microsoft Word 11">
+<meta name="Originator" content="Microsoft Word 11">
+<link rel="File-List" href="https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/part3_files/filelist.xml">
+<title>Project Part 5</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>David DeWitt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:LastPrinted>2006-10-14T18:34:00Z</o:LastPrinted>
+  <o:Created>2007-03-16T13:38:00Z</o:Created>
+  <o:LastSaved>2007-03-16T13:40:00Z</o:LastSaved>
+  <o:Pages>3</o:Pages>
+  <o:Words>2587</o:Words>
+  <o:Characters>14749</o:Characters>
+  <o:Company>University of Wisconsin</o:Company>
+  <o:Lines>122</o:Lines>
+  <o:Paragraphs>29</o:Paragraphs>
+  <o:CharactersWithSpaces>18112</o:CharactersWithSpaces>
+  <o:Version>11.768</o:Version>
+ </o:DocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:Zoom>150</w:Zoom>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:"Times New Roman";
+	panose-1:0 2 2 6 3 5 4 5 2 3;
+	mso-font-charset:0;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:50331648 0 0 0 1 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+tt {}
+table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+@list l0
+	{mso-list-id:179130037;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-1885163540 -1897250172 828122392 1482345850 927468836 1798190740 1370665372 899328574 -1296667010 885547952;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-size:10.0pt;
+	font-family:Symbol;}
+@list l1
+	{mso-list-id:347680844;
+	mso-list-type:hybrid;
+	mso-list-template-ids:1083494978 -783495358 -1790266698 1692812430 1248767884 784784824 -1918989330 -1757491750 -849944868 530628866;}
+@list l1:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-size:10.0pt;
+	font-family:Symbol;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="1027"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+<meta name="Author" content="Biswadeep Nag">
+</head>
+
+<body bgcolor="white" lang="EN-US" link="blue" vlink="blue" style="tab-interval:.5in">
+
+<div class="Section1">
+
+<h1 align="center" style="text-align:center">CS 564 Project Stage 5</h1>
+
+<h2 align="center" style="text-align:center">&nbsp;Front-End and Database
+  Utilities</h2>
+
+<font color="red">You will not do this stage. Your instructor will give the precise instruction.</font><p>
+
+</p><h3><a name="intro"></a>Introduction</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">For this part
+of the project, you will implement the front-end and database utilities of Minirel.
+You will also have to design and implement the Minirel catalog relations. To
+help you implement the front-end quickly, we will provide a parser to parse
+user commands and (a subset of ) SQL. The parser works by reading in one line
+from stdin, parsing the line and making the appropriate calls to the back-end. </p>
+
+<h3><a name="utilities"></a>Database Utilities</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">There are three
+database utilities each of which can be run as a standalone UNIX program </p>
+
+<ul type="disc">
+ <li class="MsoNormal" style="mso-list:l1 level1 lfo3;tab-stops:list .5in">dbcreate
+     &lt;dbname&gt;</li>
+ <li class="MsoNormal" style="mso-list:l1 level1 lfo3;tab-stops:list .5in">dbdestroy
+     &lt;dbname&gt;</li>
+ <li class="MsoNormal" style="mso-list:l1 level1 lfo3;tab-stops:list .5in">minirel
+     &lt;dbname&gt;</li>
+</ul>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">We have provided
+complete implementations of <i>dbcreate &lt;dbname&gt; </i><span style="font-style:normal">and </span><i>dbdestroy &lt;dbname&gt; </i><span style="font-style:normal">and a skeleton of <br>
+</span><i>minirel &lt;dbname&gt;</i><span style="font-style:normal"> functions
+for these three routines in the files minirel.C, dbcreate.C, and dbdestroy.C
+respectively. Each of these executables can be created by giving appropriate
+arguments to </span><tt><span style="font-family:Courier">make</span></tt>. </p>
+
+<h4>1.&nbsp; dbcreate &lt;dbname&gt;</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">This creates the
+database <i>dbname. </i><span style="font-style:normal">You should examine this
+code carefully as it will give you some hints about how to implement operations
+like </span><i>create relation()</i><span style="font-style:normal">.&nbsp; The
+program first creates a unix directory to hold the database and then changes
+the working directory to that directory.&nbsp; Next it&nbsp;creates two
+relations called RelCatalog and AttrCatalog for the database catalogs.  
+First of course it creates these two relations by creating instances of the
+RelCatalog and AttrCatalog classes. More details about this will be given in
+the section on Catalogs. </span></p>
+
+<h4>2.&nbsp; dbdestroy &lt;dbname&gt;</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">This destroys the
+database <i>dbname. </i><span style="font-style:normal">This is done by using
+the following UNIX command: </span></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ostrstream sysString; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+sysString &lt;&lt; "rm -r " &lt;&lt; dbname; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+system(sysString.str()); <o:p></o:p></p>
+
+<p>By doing this, the directory <i>dbname</i><span style="font-style:normal">
+and all the files (relations) it contains will be deleted. <o:p></o:p></span></p>
+
+<h4>3.&nbsp; minirel &lt;dbname&gt;</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">This is the main
+routine which is used to access and query the Minirel database <i>dbname</i><span style="font-style:normal">. When </span><i>minirel</i><span style="font-style:
+normal"> is invoked with a dbname, the very first thing it does is to change
+its working UNIX directory (using </span><tt><span style="font-family:Courier">chdir</span></tt>)
+to <i>dbname</i><span style="font-style:normal">. Each Minirel database
+corresponds to a UNIX directory and each relation within that database
+corresponds to a file within the directory. The </span><i>minirel</i><span style="font-style:normal"> utility starts off by creating a buffer manager, opening
+the relation and attribute catalogs and then calling the function </span><i>parse()</i><span style="font-style:normal">.<br><br>
+<strong>Important: at this point global variable relCat refers to the relation catalog table
+and global variable attrCat refers to the attribute catalog table. Keep in mind these two 
+variables, because when you implement various methods of class RelCatalog, you may 
+have to refer to the attribute catalog table, and vice versa, when you implement
+various methods of class AttrCatalog, you may have to refer to the relation
+catalog table.</strong><br><br>
+With the call to </span><i>parse()</i><span style="font-style:normal">, an infinite loop will start prompting the user for
+a new command, calling the appropriate routines of the lower layers to execute
+the command and then prompting the user again. The parser (provided by us) will
+be responsible for generating the prompt. After a command is parsed, it is
+transformed by the </span><i>interp</i><span style="font-style:normal">()
+function (in file parser/interp.C) into a sequence of operators (e.g. selects,
+joins, creates, destroys, prints, loads etc.), which are then executed one by
+one by the database back-end. Executing an operator involves calling some
+routine which you have or will implement in other parts of the project. For
+example, when the front-end receives a select-project query, the parser will
+call a procedure named </span><i>select</i><span style="font-style:normal">()
+that will in turn call the methods of the HeapFileScan class to scan the
+appropriate heapfile. </span></p>
+
+<h3><a name="ddl"></a>SQL DDL commands</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">Once minirel has
+been invoked, it can be used to either answer queries (using SQL DML) or to
+perform various utility operations (via SQL DDL). (Note: DML = Data Manipulation Language, 
+and DDL = Data Definition Language.) Part5 of the project is
+mainly concerned with implementing the front-end utilities necessary to support
+a part of SQL DDL. The syntax of these commands will be described using a
+pseudo context-free grammar. All commands to the Minirel front-end must end
+with a semi-colon. </p>
+
+<h4>Front-End Command Syntax</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">&lt;SQL_COMMAND&gt;
+::= &lt;DDL_STATEMENT&gt;; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;DML_STATEMENT&gt;; </p>
+
+<p>&lt;DDL_STATEMENT&gt; ::= &lt;CREATE&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;DESTROY&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;LOAD&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;PRINT&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;HELP&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|&nbsp;&nbsp; &lt;QUIT&gt; <o:p></o:p></p>
+
+<p>We now describe the semantics of each utility in detail. <o:p></o:p></p>
+
+<p><b>&lt;CREATE&gt;::= CREATE TABLE relName (attr1 format1, ..., attrN
+formatN)</b><span style="font-weight:normal"> ; <o:p></o:p></span></p>
+
+<p>The <i>create</i><span style="font-style:normal"> command creates the
+relation </span><i>relName </i><span style="font-style:normal">with the given
+schema. Relation and attribute names can be at most MAXNAME = 32 characters
+long. Each format argument has a type specification ('int', 'real' , 'char' or
+'char' followed by an integer inside a pair of parenthesis specifying the
+length of the string. e.g. 'char(20)'). For the 'char' format valid lengths are
+between 1 to 255 (both inclusive). This command results in an invocation
+of&nbsp; the RelCatalog::createRel() method&nbsp; that updates the catalogs
+appropriately and then creates a HeapFile to store the tuples of the relation. 
+<em>Thus, once you have implemented the method RelCatalog::createRel(), parse() will
+call that method to execute this command.</em>
+<o:p></o:p></span></p>
+
+<p><b>&lt;DESTROY&gt;::= DESTROY TABLE relName</b><span style="font-weight:
+normal"> ; <o:p></o:p></span></p>
+
+<p>The <i>destroy</i><span style="font-style:normal"> command&nbsp; should
+destroy the HeapFile for relation relName. Finally it should remove all
+relevant catalog entries for that relation. All this is done by invoking the
+RelCatalog::destroyRel method. 
+<em>Thus, once you have implemented the method RelCatalog::destroyRel, 
+parse() will call that method to execute this command.</em>
+<o:p></o:p></span></p>
+
+<p><b>&lt;PRINT&gt; ::= PRINT TABLE relName</b><span style="font-weight:normal">
+<o:p></o:p></span></p>
+
+<p>The <i>print</i><span style="font-style:normal"> routine prints the contents
+of the specified relation in a reasonably tidy format. This is done by the
+UT_Print function. 
+<em>Thus, once you have implemented the function UT_Print, 
+parse() will call that function to execute this command.</em>
+<o:p></o:p></span></p>
+
+<p><b>&lt;LOAD&gt; ::= LOAD TABLE relname FROM (filename)</b><span style="font-weight:normal"> ; <o:p></o:p></span></p>
+
+<p>The load utility bulk loads tuples into a relation (which must have already
+been created) using data in a binary UNIX file named filename. The load command
+begins by examining the relation catalog to determine length of the tuple
+length. Then it opens the UNIX file filename containing the input data. Each
+input tuple is in binary format (i.e. there is no space wasted for delimiters).
+The next step is to create an instance of the InsertFileScan class, passing the
+relname as parameter which cause the appropriate HeapFile to be opened.
+Finally, one tuple at a time should be read from&nbsp; the UNIX file and inserted
+into the HeapFile using the InsertFileScan::insertRecord() method.&nbsp; After
+loading all the tuples, the UNIX file should be closed and the InsertFileScan
+object should be deleted. This will result in the underlying DB files being
+closed. All this happens in the UT_Load function (described below).
+<em>Thus, once you have implemented the function UT_Load, 
+parse() will call that function to execute this command.</em>
+<o:p></o:p></p>
+
+<p><b>&lt;HELP&gt; ::= HELP [TABLE relName]</b><span style="font-weight:normal">
+; <o:p></o:p></span></p>
+
+<p>If a relname is not specified, help lists the names of all the relations in
+the database. Otherwise, it lists the name, type, length and offset of each
+attribute together with any other information you feel is useful. This is done
+by the RelCatalog::help function. 
+<em>Thus, once you have implemented the function RelCatalog::help, 
+parse() will call that function to execute this command.</em>
+<o:p></o:p></p>
+
+<p><b>&lt;QUIT&gt; ::= QUIT</b><span style="font-weight:normal"> ; <o:p></o:p></span></p>
+
+<p>The quit command exits minirel, causing all buffers and relations to be
+flushed to disk. Prior to terminating, the system should close down any open
+files (including catalogs). This is achieved by the UT_Quit function. 
+<em>Thus, once you have implemented the function UT_Quit, 
+parse() will call that function to execute this command.</em><br><br>
+<strong>Summary: To implement the above commands, you will have to 
+implement RelCatalog::createRel(), RelCatalog::destroyRel, RelCatalog::help, 
+UT_Print, UT_Load, and UT_Quit, among others. These methods and functions
+are described below.</strong><o:p></o:p></p>
+
+<h3><a name="catalogs"></a>Implementing Catalogs</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">One of the neat
+things about a relational database is that in addition to the data, even the
+metadata that describe what relations exist in the database, the types of their
+attributes and so on are also stored in relations, called catalogs. Minirel has
+two catalog relations : <i>relcat</i><span style="font-style:normal"> and </span><i>attrcat</i><span style="font-style:normal">. The relcat relation contains one tuple for every
+relation in the database (including itself). The attrcat relation contains one
+tuple for every attribute of every relation (including the catalog relations)
+and this tuple contains information about the attribute. Both attrcat and
+relcat are created by the dbcreate utility and together they contain the schema
+of the database. Since each database has its own schema, relcat and attrcat
+must be placed in the UNIX directory corresponding to the database. relcat and
+attrcat are instances of the RelCatalog and AttrCatalog classes respectively. </span></p>
+
+<h4>The RelCatalog Class</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt"><tt><span style="font-family:Courier">#define RELCATNAME
+"relcat"&nbsp;&nbsp;&nbsp;&nbsp; // name of relation catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">#define ATTRCATNAME
+"attrcat"&nbsp;&nbsp; // name of attribute catalog</span></tt> <br>
+<tt><span style="font-family:Courier">#define MAXNAME
+32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// length of relName, attrName</span></tt> <br>
+<tt><span style="font-family:Courier">#define MAXSTRINGLEN
+255&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // max length of string attribute</span></tt>
+<br>
+&nbsp; </p>
+
+<p><tt><span style="font-family:Courier">// schema for tuples in the relation
+relcat:</span></tt> <br>
+<tt><span style="font-family:Courier">// relation name : char(32) &lt;-- lookup
+key</span></tt> <br>
+<tt><span style="font-family:Courier">// attribute count : integer(4)</span></tt>
+<br>
+<tt><span style="font-family:Courier">typedef struct {</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; char
+relName[MAXNAME];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // relation
+name</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int
+attrCnt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// number of attributes</span></tt> <br>
+<tt><span style="font-family:Courier">} RelDesc;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">class RelCatalog : public HeapFile {</span></tt>
+<br>
+<tt><span style="font-family:Courier">public:</span></tt> <br>
+<tt><span style="font-family:Courier">// open relation catalog</span></tt> <br>
+<tt><span style="font-family:Courier">RelCatalog(Status &amp;status);</span></tt>
+<o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// get relation descriptor for a
+relation</span></tt> <br>
+<tt><span style="font-family:Courier">const Status getInfo(const string &amp;
+relName, RelDesc&amp; record);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// add information to catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status addInfo(RelDesc &amp;
+record);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// remove tuple from catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status removeInfo(const string
+&amp; relName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// create a new relation</span></tt> <br>
+<tt><span style="font-family:Courier">const Status createRel(</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp; const string
+&amp; relName,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp; const int
+attrCnt, // number of elements in attrList[]</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp; const attrInfo
+attrList[]&nbsp; // see defn of attrInfo below</span></tt> <br>
+<tt><span style="font-family:Courier">);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// define attrInfo</span></tt> <br>
+<tt><span style="font-family:Courier">typedef struct {</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; char relName[MAXNAME];
+// relation name</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; char
+attrName[MAXNAME]; // attribute name</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int attrType; //
+INTEGER, FLOAT, or STRING</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int attrLen; // length
+of attribute in bytes</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; void *attrValue; //
+ptr to binary value</span></tt> <br>
+<tt><span style="font-family:Courier">} attrInfo;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// destroy a relation</span></tt> <br>
+<tt><span style="font-family:Courier">const Status destroyRel(const string
+&amp; relName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// print catalog information (relation
+may be an empty string)</span></tt> <br>
+<tt><span style="font-family:Courier">const Status help(const string &amp;
+relName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// get rid of catalog</span></tt> <br>
+<tt><span style="font-family:Courier">~RelCatalog();</span></tt> <br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p><b>RelCatalog::RelCatalog()</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>The constructor just invokes the HeapFile constructor with the constant
+RELCATNAME (declared above).&nbsp; <o:p></o:p></p>
+
+<p><b>RelCatalog::~RelCatalog()</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>You need to do nothing here as the underlying HeapFile will be
+close automatically. <o:p></o:p></p>
+
+<p><b>const Status createRel(const string &amp; relName, const int attrCnt,
+const attrInfo attrList[])</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>First make sure that a relation with the same name doesn't already exist (by
+using the getInfo() function described below). Next add a tuple to the relcat
+relation. Do this by filling in an instance of the RelDesc structure above and
+then invoking the RelCatalog::addInfo() method. Third, for each of the attrCnt
+attributes, invoke the AttrCatalog::addInfo() method of the attribute
+catalog table (<strong>remember that this table is referred to by the global 
+variable attrCat</strong>), passing the appropriate
+attribute information from the attrList[] array as an instance of the AttrDesc
+structure (see below). Finally, create a HeapFile instance to hold tuples of
+the relation (hint: there is a procedure to do this which we have seen 
+in the last project stage; you need to give it a string that is the relation
+name). <i>Implement this function in create.C</i><o:p></o:p></p>
+
+<p><b>const Status destroyRel(const string &amp; relName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>First remove all relevant schema information from both the relcat and
+attrcat relations. Then destroy the heapfile corresponding to the relation
+(hint: again, there is a procedure to destroy heap file that we have 
+seen in the last project stage; you need to give it 
+a string that is the relation name). <i>Implement this function in destroy.C</i><o:p></o:p></p>
+
+<p><b>const Status addInfo(RelDesc &amp; record)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p>Adds the relation descriptor contained in <i>record</i><span style="font-style:normal"> to the relcat relation. RelDesc represents both the
+in-memory format and on-disk format of a tuple in relcat. First, create
+an InsertFileScan object on the relation catalog table. Next, create 
+a record and then insert it into the relation catalog table using
+the method insertRecord of InsertFileScan.<o:p></o:p></span></p>
+
+<p><b>const Status getInfo(const string &amp; relName, RelDesc&amp; record)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Open a scan on the relcat relation by invoking the startScan() method on
+itself. You want to look for the tuple whose first attribute matches the string
+relName. Then call scanNext() and getRecord() to get the desired tuple.
+Finally, you need to memcpy() the tuple out of the buffer pool into the return
+parameter <i>record</i><span style="font-style:normal">. <o:p></o:p></span></p>
+
+<p><b>const Status removeInfo(const string &amp; relName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Remove the tuple corresponding to relName from relcat. Once again, you have
+to start a filter scan on relcat to locate the rid of the desired tuple. Then
+you can call deleteRecord() to remove it. <o:p></o:p></p>
+
+<p><b>const Status help(const string &amp; relName)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p>If relation.empty() is true (empty() is a method on the string class), print
+(to standard output) a list of all the relations in relcat (including how many
+attributes it has). Otherwise, print all the tuples in attrcat that are relevant
+to relName. <i>Implement this function in help.C</i><o:p></o:p></p>
+
+<h4>The AttrCatalog Class</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt"><tt><span style="font-family:Courier">// schema of tuples in the attribute catalog:</span></tt>
+<br>
+<tt><span style="font-family:Courier">typedef struct {</span></tt> <br>
+<tt><span style="font-family:Courier">char relName[MAXNAME]; // relation name</span></tt>
+<br>
+<tt><span style="font-family:Courier">char attrName[MAXNAME]; // attribute name</span></tt>
+<br>
+<tt><span style="font-family:Courier">int attrOffset; // attribute offset</span></tt>
+<br>
+<tt><span style="font-family:Courier">int attrType; // attribute type</span></tt>
+<br>
+<tt><span style="font-family:Courier">int attrLen; // attribute length</span></tt>
+<br>
+<tt><span style="font-family:Courier">} AttrDesc;</span></tt> </p>
+
+<p><tt><span style="font-family:Courier">class AttrCatalog : public HeapFile {</span></tt>
+<br>
+<tt><span style="font-family:Courier">friend RelCatalog;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">public:</span></tt> <br>
+<tt><span style="font-family:Courier">// open attribute catalog</span></tt> <br>
+<tt><span style="font-family:Courier">AttrCatalog(Status &amp;status);</span></tt>
+<o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// get attribute catalog tuple</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status getInfo(const string &amp;
+relName,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+const string &amp; attrName,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+AttrDesc &amp;record);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// add information to catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status addInfo(AttrDesc &amp;
+record);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// remove tuple from catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status removeInfo(const string
+&amp; relName,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+const string &amp; attrName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// get all attributes of a relation</span></tt>
+<br>
+<tt><span style="font-family:Courier">const Status getRelInfo(const string
+&amp; relName,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+int &amp;attrCnt,</span></tt> <br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+AttrDesc *&amp;attrs);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// delete all information about a
+relation</span></tt> <br>
+<tt><span style="font-family:Courier">const Status dropRelation(const string
+&amp; relName);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">// close attribute catalog</span></tt>
+<br>
+<tt><span style="font-family:Courier">~AttrCatalog();</span></tt> <br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p><b>AttrCatalog(Status &amp;status)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Just call the new HeapFile constructor (see below), passing the constant
+ATTRCATNAME (defined above) <o:p></o:p></p>
+
+<p><b>~AttrCatalog()</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Do nothing. File gets closed automatically by HeapFile destructor. <o:p></o:p></p>
+
+<p><b>const Status getInfo(const string &amp; relName, const string &amp;
+attrName, AttrDesc &amp;record)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Returns the attribute descriptor record for attribute attrName in relation
+relName. Uses a scan over the underlying heapfile to get all tuples for
+relation and check each tuple to find whether it corresponds to attrName. (Or
+maybe do it the other way around !) This has to be done this way because a
+predicated HeapFileScan does not allow conjuncted predicates. Note that the
+tuples in attrcat are of type AttrDesc (structure given above). <o:p></o:p></p>
+
+<p><b>const Status getRelInfo(const string &amp; relName, int &amp;attrCnt,
+AttrDesc *&amp;attrs)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>While getInfo() above returns the description of a single attribute, this
+method returns (by reference) descriptors for all attributes of the relation
+via <i>attr</i><span style="font-style:normal">, an array of AttrDesc
+structures,&nbsp; and the count of the number of attributes in </span><i>attrCnt</i><span style="font-style:normal">. The attrs array is allocated by this function, but
+it should be deallocated by the caller. <o:p></o:p></span></p>
+
+<p><b>const Status addInfo(AttrDesc &amp; record)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p>Adds a tuple (corresponding to an attribute of a relation) to the attrcat
+relation. <o:p></o:p></p>
+
+<p><b>const Status removeInfo(const string &amp; relName, const string &amp;
+attrName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Removes the tuple from attrcat that corresponds to attribute attrName of
+relation. <o:p></o:p></p>
+
+<p><b>const Status dropRelation(const string &amp; relName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Deletes all tuples in attrcat for the relation relName. Again use a scan to
+find all tuples whose relName attribute equals relation and then call
+deleteRecord() on each one. <i>Implement this function in destroy.C</i><o:p></o:p></p>
+
+<h3><a name="util_routines"></a>Implementing Utility Routines</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">When the Minirel
+parser reads in a command, it will parse the command and call the necessary
+function to execute it. Some of the front-end DDL commands such as create and
+destroy are implemented by invoking the appropriate methods on the catalog
+classes. The implementation of the other utility functions load, print and quit
+are described below. </p>
+
+<p><b>void UT_quit(void)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>This function should simple delete the RelCatalog and AttrCatalog objects
+(causing the underlying files to be closed), delete the BufMgr object (causing
+any remaining dirty pages to be flushed to disk) and then terminate the minirel
+program by calling exit(). <o:p></o:p></p>
+
+<p><b>const Status UT_load(const string &amp; relName, const string &amp;
+fileName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Loads the tuples from the UNIX file fileName into the specified
+relation.&nbsp;&nbsp; The relation must already exist before UT_load is
+invoked. <o:p></o:p></p>
+
+<p><b>const Status UT_print(const string &amp; relName)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Prints the values of all the attributes of all tuples of the specified
+relation. We will give you this code. <o:p></o:p></p>
+
+<h3>Error Handling</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">You should continue
+to use the same error handling mechanism that you used for the previous parts
+of the project. Feel free to augment this with new error codes and messages as
+needed. </p>
+
+<h3><a name="started"></a>Getting Started</h3>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">Start by downloading
+  the Zip file for this stage <font color="red">(since you are not doing this stage, you can just ignore this)</font>. This Zip file
+contains the following files that are relevant to this part of the project (in
+addition to other files which were created while developing the lower layers). </p>
+
+<ul type="disc">
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">minirel.C
+     - Main program for Minirel. Can be used without modification.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">dbcreate.C,
+     dbdestroy.C - Main programs for these utilities. We have provided complete
+     implementations of these functions.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">create.C,
+     destroy.C - Stubs of catalog functions for creating and dropping
+     relations. <b>You have to fill these out.</b></li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">catalog.C
+     - Stubs for other catalog functions. <b>You have to implement these.</b></li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">load.C
+     - Utility for loading a relation from a UNIX file. <b>You have to
+     implement this.</b></li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">print.C
+     - Utility for printing the data in a relation. </li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">help.C
+     - Utility for printing out schema. <b>You have to implement this.<o:p></o:p></b></li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">quit.C
+     - Utility for cleaning up and exiting Minirel.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">select.C,
+     join.C, insert.C, delete.C - Stubs for functions which will be used later in 
+ the project. You should not modify these.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">Other .h
+     files - These contain the relevant class definitions and function
+     prototypes. You need not modify these.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">Makefile
+     - To compile this part of the project.</li>
+ <li class="MsoNormal" style="mso-list:l0 level1 lfo6;tab-stops:list .5in">Files
+     in the parser subdirectory - This contains the SQL parser and interpreter.
+     You should not modify these.</li>
+</ul>
+
+<p>In the Zip file you will find a shell program called <strong>uttest</strong>
+along with two directories uttestqueries and uttestdata. If you look at the
+files in the directory uttestqueries you will notice that they contain a
+progressively more difficult series of tests . The directory uttestdata
+contains some small tables that will get loaded by the test queries. <o:p></o:p></p>
+
+<p>To run all the tests, simply invoke <strong>uttest</strong> while in the
+part 5 directory. If you want to run one test at a time simply type <strong>uttest
+i </strong>where where i is a number between 1 and 10. For example, <strong>uttest
+3</strong> will run the test in the file ut.3 in the uttestqueries directory.<o:p></o:p></p>
+
+<p>&nbsp;<o:p></o:p></p>
+
+</div>
+
+
+
+
+</body></html>

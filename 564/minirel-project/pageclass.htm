@@ -1,0 +1,372 @@
+
+<!-- saved from url=(0074)https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/pageclass.htm -->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Title" content="Project Part 2">
+<meta name="Keywords" content="">
+
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="Microsoft Word 11">
+<meta name="Originator" content="Microsoft Word 11">
+<link rel="File-List" href="https://pages.cs.wisc.edu/~anhai/courses/564/minirel-project/pageclass_files/filelist.xml">
+<title>Project Part 4</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>David DeWitt</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>David DeWitt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:Created>2007-02-24T17:21:00Z</o:Created>
+  <o:LastSaved>2007-02-24T17:21:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>1311</o:Words>
+  <o:Characters>7478</o:Characters>
+  <o:Company>University of Wisconsin</o:Company>
+  <o:Lines>62</o:Lines>
+  <o:Paragraphs>14</o:Paragraphs>
+  <o:CharactersWithSpaces>9183</o:CharactersWithSpaces>
+  <o:Version>11.768</o:Version>
+ </o:DocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:Zoom>150</w:Zoom>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:"Times New Roman";
+	panose-1:0 2 2 6 3 5 4 5 2 3;
+	mso-font-charset:0;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:50331648 0 0 0 1 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+h1
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:1;
+	font-size:24.0pt;
+	font-family:Times;
+	mso-font-kerning:18.0pt;
+	font-weight:bold;}
+h2
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:2;
+	font-size:18.0pt;
+	font-family:Times;
+	font-weight:bold;}
+h4
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:4;
+	font-size:12.0pt;
+	font-family:Times;
+	font-weight:bold;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{margin-right:0in;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:Times;}
+tt {}
+table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body bgcolor="white" lang="EN-US" link="blue" vlink="purple" style="tab-interval:.5in">
+
+<div class="Section1">
+
+<h1><span style="color:black">CS 564</span></h1>
+
+<h2><span style="color:black">The Minirel Page Class<o:p></o:p></span></h2>
+
+<h4><span style="font-size:13.5pt;color:blue">Introduction</span></h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">Pages are used to
+hold records in the database and are the unit of transfer between disk and the
+buffer pool that you implemented in Part 3 of the project.&nbsp; A page holds
+one or more variable-sized records and is organized using a structure termed a
+"slotted page" which is described below.</p>
+
+<h4><span style="font-size:13.5pt;color:blue">The Page Class</span></h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">The following is
+the definition of the Page class (given in page.h).&nbsp; </p>
+
+<p><tt><span style="font-family:Courier">const unsigned PAGESIZE = 1024;</span></tt><br>
+<tt><span style="font-family:Courier">const unsigned DPFIXED=
+sizeof(slot_t)+4*sizeof(short)+2*sizeof(int);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">private:</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; char&nbsp;
+data[PAGESIZE - DPFIXED];</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; slot_t&nbsp; slot[1];
+// first element of slot array - grows backwards!</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; short slotCnt; //
+number of slots in use;</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; short freePtr; //
+offset of first free byte in data[]</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; short freeSpace; //
+number of bytes free in data[]</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; short dummy; // for
+alignment purposes</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int&nbsp; nextPage; //
+forwards pointer</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int&nbsp;
+curPage;&nbsp; // page number of current pointer</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">public:</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; void init(const int
+pageNo); // initialize a new page</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; void dumpPage()
+const;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // dump contents of a page</span></tt>
+<o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // returns value of
+nextPage</span></tt><span style="font-family:Courier"><br>
+<tt>&nbsp;&nbsp;&nbsp; const Status getNextPage(int&amp; pageNo) const;&nbsp;</tt></span>
+<o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // sets value of
+nextPage to pageNo</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status
+setNextPage(const int pageNo);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // inserts a new
+record (rec) into the page, returns RID of record</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status
+insertRecord(const Record &amp; rec, RID&amp; rid);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // delete the
+record with the specified rid</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status
+deleteRecord(const RID &amp; rid);</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // returns RID of
+first record on page</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status firstRecord(RID&amp;
+firstRid) const;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // returns RID of
+next record on the page</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status
+nextRecord (const RID&amp; curRid, RID&amp; nextRid) const;</span></tt> <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; // returns
+reference to record with RID rid</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; const Status
+getRecord(const RID&amp; rid, Record&amp; rec);</span></tt><br>
+<tt><span style="font-family:Courier">};</span></tt><br>
+&nbsp; <o:p></o:p></p>
+
+<h4><span style="font-size:13.5pt;color:blue">Description of Private Data
+Members of Page Class</span></h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">The Page class uses
+a slotted page approach for organizing variable length records. When a record
+is in memory, it is convenient for the higher layers to deal with a record in
+the following form. </p>
+
+<p><tt><span style="font-family:Courier">struct Record</span></tt><br>
+<tt><span style="font-family:Courier">{</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp; void* data;</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp; int length;</span></tt><br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p>On a page, records are stored differently. The data parts of records are
+stored one after another starting from byte 0 of a page while the slot array
+(which contains pointers to the start of records) grows from the end of the
+page towards the front. There are several important things to notice. First,
+the data[] area in a page is used to hold both records and all but the 0th
+element of the slot array!&nbsp; Second, since the slot array grows towards the
+"front", it is indexed with the values 0, -1, -2, -3, ... and not 0,
+1, 2, 3 ... This is very important!&nbsp; Each element of the slot array has
+the structure: <o:p></o:p></p>
+
+<p><tt><span style="font-family:Courier">struct slot_t {</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+short offset;</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+short length;&nbsp; // equals -1 if slot is not in use</span></tt><br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p>The offset specifies the start of the record from the beginning of data[]
+and the length equals the length of the record. The slotCnt attribute is used
+to indicate the current end of the slot array. It is initialized to 0 (by the
+init() member function) and everytime a record is added to the page, its value
+is <b>decremented </b><span style="font-weight:normal">by 1. freePtr is the
+first free byte in data[]. freeSpace keeps track of how much free space is
+available in data[]. dummy is there for alignment purposes only. The
+nextPage&nbsp; members are used to form a linked list of the pages in the file.
+Finally curPage is the page number of the current page. As records are deleted,
+the resulting hole should be compacted. However, since records are addressed
+via a (pageNo, slotNo) pair called RID, we cannot compact the slot array
+(except in one case). RIDs have the following structure: <o:p></o:p></span></p>
+
+<p><tt><span style="font-family:Courier">struct RID{</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int&nbsp; pageNo;</span></tt><br>
+<tt><span style="font-family:Courier">&nbsp;&nbsp;&nbsp; int&nbsp; slotNo;</span></tt><br>
+<tt><span style="font-family:Courier">};</span></tt> <o:p></o:p></p>
+
+<p>The pageNo identifies a physical page number (something that the buffer
+manager and the DB layers understand) in the file. The slotNo specifies an
+entry in the slot array on the page. The only tricky thing is that the slotNo
+field of an RID is always positive while the slot array is itself indexed using
+a negative number, so the sign of the slotNo must be flipped when converting
+from one form to another. As an aside, in a real DBMS, RIDS usually have a
+third component that indicates the storage volume or file. <o:p></o:p></p>
+
+<h4>Description of Member Functions of the Page Class</h4>
+
+<p class="MsoNormal" style="margin:0in;margin-bottom:.0001pt">You perhaps have
+noticed that the&nbsp; Page class does not have either a constructor or
+destructor. Why is this?&nbsp; Well recall that in the BufMgr class,&nbsp; the
+bufPool is defined to be an array of Pages. When the bufPool is first created,
+the Page class constructor would get called on each Page instance in bufPool.
+This is not when we want the "constructor" to be called. Instead we
+want it to be called when first allocate an empty page in the file (usually in
+the HeapFile::insertRecord method). To get around this problem, the Page class
+has no constructor. Rather an init() method is provided. </p>
+
+<p><b>void init(const int pageNo)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Initializes the structure of a page. The pageNo parameter is used to set the
+curPage attribute. <o:p></o:p></p>
+
+<p><b>void dumpPage()</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Prints the contents of the data structures of the page (but not the contents
+of the records on the page). This might be useful for debugging. <o:p></o:p></p>
+
+<p><b>const Status getNextPage(int&amp; pageNo)&nbsp;</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Returns the value of the nextPage value via pageNo. Note that the pageNo of
+the next page need not be consecutive to the curPage number. This is because
+the order of pages in the heap file is determined by the linked list of pages
+and not by the page numbers. The File class in the I/O layer might come up with
+any pageNo when allocating a new page. The page numbers are used merely as
+pointers. <o:p></o:p></p>
+
+<p>Returns OK if no errors occurred. <o:p></o:p></p>
+
+<p><b>const Status setNextPage(const int pageNo)</b><span style="font-weight:
+normal"> <o:p></o:p></span></p>
+
+<p>Sets value of nextPage to pageNo.&nbsp;&nbsp; Returns OK if no errors
+occurred. <o:p></o:p></p>
+
+<p><b>const Status insertRecord(const Record&amp;&nbsp; rec, RID&amp;&nbsp;
+rid)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Inserts the record rec in the page. The data and length portions of the
+record are copied into appropriate postions in the page. Returns the RID of the
+record via the rid parameter. Returns OK if no errors occurred, NOSPACE if
+there is not sufficient room on the page to hold the record. <o:p></o:p></p>
+
+<!--
+<p>This code is VERY tricky. Get started early. Initially ignore the fact that
+some slots may be unused because a record on the page has been deleted. After
+this is working, go back and reuse the empty slot. <o:p></o:p></p>
+-->
+
+<p><b>const Status deleteRecord(const RID&amp;&nbsp; rid)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Deletes record with RID rid, compacting the hole created. Compacting the
+hole, in turn, requires that all the offsets (in the slot array) of all records
+after the hole be adjusted by the size of the hole. The slot array can be
+compacted only if the record corresponding to the last slot is being deleted. <o:p></o:p></p>
+
+<p>Returns OK if no errors occurred and INVALIDSLOTNO if the rid is invalid
+(i.e. there is no such record in the page). <o:p></o:p></p>
+
+<p><b>const Status firstRecord(RID&amp; firstRid) const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Returns the RID of the first record of the page (via the firstRid
+parameter). Remember that slot[0] (and possibly slot[-1], ...) might be empty
+due to deletions. In particular, you should scan the slot array <i>backward </i><span style="font-style:normal">starting at 0, looking for a non-empty slot (an empty
+slot is indicated by a length field of -1). <o:p></o:p></span></p>
+
+<p>Returns OK if no errors occurred, NORECORDS if the page was empty. <o:p></o:p></p>
+
+<p><b>const Status nextRecord (const RID&amp; curRid, RID&amp;&nbsp; nextRid)
+const</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Returns (via the nextRid parameter) the RID of the next record on the page
+after curRid. Again, keep in mind that the slot array can contain empty entries
+and that since the slot array grows backwards, you index it using the values 0,
+-1, -2, -3 and not 0, 1, 2, 3... Also, don't forget to flip the sign of slotNo
+in curRid. Remember when to stop searching by looking at the value of slotCnt.
+slotCnt is kept one less than the last valid slot entry. That is, if a page
+contains 4 records and no records hav been deleted then slot entries 0, -1, -2,
+-3 will be in use and slotCnt will be -4. <o:p></o:p></p>
+
+<p>Returns OK if no errors occurred, ENDOFPAGE if curRid was the last record on
+the page. <o:p></o:p></p>
+
+<p><b>const Status getRecord(const RID&amp; rid,&nbsp; Record &amp; rec)</b><span style="font-weight:normal"> <o:p></o:p></span></p>
+
+<p>Returns the length and a pointer to the record with RID rid. You can get
+recLen from the proper entry in the slot array. However recPtr needs to be an
+address and not just the offset from the beginning of data[]. This means that
+the upper layers can directly modify part of the page frame that contains the
+record. Returns OK if no errors occurred, INVALIDSLOTNO if the rid is invalid
+(i.e. if there is no such record on the page). <o:p></o:p></p>
+
+</div>
+
+
+
+
+</body></html>

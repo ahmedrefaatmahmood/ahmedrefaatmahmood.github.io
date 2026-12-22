@@ -1,18 +1,475 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-	<title>Ahmed R. Mahmood</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed R. Mahmood</title>
+<meta name="description" content="Ahmed R. Mahmood is a Staff Software Engineer at Google and Adjunct Professor of Computer Sciences at UW–Madison. He works on AI and LLM-powered databases, distributed query engines, and spatial data management.">
+<link rel="canonical" href="https://pages.cs.wisc.edu/~amahmood8/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ahmed R. Mahmood">
+<meta property="og:description" content="AI and LLM-powered databases, distributed query engines, and spatial data, at Google and UW–Madison.">
+<meta property="og:url" content="https://pages.cs.wisc.edu/~amahmood8/">
+<meta property="og:image" content="https://pages.cs.wisc.edu/~amahmood8/ahmed.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c5050c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M8 0h1v16H8zM0 8h16v1H0zM3.5 8h1v8h-1zM0 12h8v1H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ahmed R. Mahmood","url":"https://pages.cs.wisc.edu/~amahmood8/","image":"https://pages.cs.wisc.edu/~amahmood8/ahmed.jpg","jobTitle":["Staff Software Engineer","Adjunct Professor"],"worksFor":{"@type":"Organization","name":"Google"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Wisconsin–Madison"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Purdue University"},{"@type":"CollegeOrUniversity","name":"Alexandria University"}],"knowsAbout":["LLM-powered databases","AI for database systems","Learning-based query optimization","Distributed query processing","Spatial data management"],"sameAs":["https://www.linkedin.com/in/ahmedrefaatmahmood/","https://scholar.google.com/citations?user=NDYpQlEAAAAJ"]}
+</script>
+<style>
+:root{color-scheme:light;--red:#c5050c;--deep:#8f0309;--ink:#282728;--soft:#5b5a5c;--line:#dcdadb;--tint:#fbeaea;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--deep)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.01em;margin-bottom:clamp(24px,3vw,40px)}
+h3{font-size:22px;font-weight:700}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:9}
+
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top a{color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;padding:16px 0;white-space:nowrap}
+.top .me{font-family:var(--display);font-weight:800;font-size:18px}
+.top nav{display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.top nav a:hover,.top nav a.on{border-bottom-color:var(--red);color:var(--red)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.role{font-size:19px;line-height:1.45;margin-top:16px;font-weight:500}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;margin-top:22px;max-width:34em;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.act a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.act a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.act a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.tree{position:relative;aspect-ratio:1;border:1px solid var(--ink)}
+.tree svg,.tree canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.tree rect{stroke:var(--ink);stroke-width:1}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;line-height:1.4;color:var(--soft)}
+figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 4px;border:0;background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tree img{position:absolute;right:0;top:0;width:50%;height:50%;object-fit:cover;display:block;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+.work{background:var(--red);color:#fff}
+.work a{color:#fff}
+.lead-work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(28px,5vw,72px)}
+.lead-work h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.lead-work>div+div{border-left:1px solid rgba(255,255,255,.45);padding-left:clamp(24px,4vw,56px)}
+.big{font:800 clamp(64px,9vw,112px)/.95 var(--display);letter-spacing:-.03em;margin-bottom:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);border-top:1px solid rgba(255,255,255,.45);margin-top:clamp(32px,4vw,52px);padding-top:clamp(28px,3vw,40px)}
+.pair h3{margin-bottom:10px}
+
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filt[hidden]{display:none}
+.filt button{font:500 16px var(--text);min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filt button:hover{border-color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.yr{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:2px solid var(--ink);padding-block:22px 10px}
+.yr[hidden],li[hidden]{display:none}
+.yr h3{font-size:30px;font-weight:800;line-height:1}
+.yr li{padding-bottom:22px;max-width:760px}
+.yr h4{font:700 18px/1.35 var(--text)}
+.yr p{font-size:16px;color:var(--soft);line-height:1.5;margin-top:4px}
+.yr b{color:var(--ink)}
+.yr .v{color:var(--ink);font-weight:500}
+.yr .v a{margin-left:12px;display:inline-block}
+mark{background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
+
+.teach{background:var(--tint)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.cols h3{margin-bottom:14px}
+.cols p+p{margin-top:14px}
+dl>div{border-top:1px solid #d9b5b6;padding-block:14px}
+.plain dl>div{border-color:var(--line)}
+dt{font-weight:700}
+dd{color:var(--soft);font-size:16px}
+.teach dd{color:#4a494b}
+.teach .d{margin-top:6px;color:var(--ink)}
+
+footer{background:var(--ink);color:#fff}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px clamp(32px,6vw,88px);align-items:end}
+footer h2{margin-bottom:12px}
+footer .mail{font-size:clamp(18px,2.2vw,24px);font-weight:500;overflow-wrap:anywhere}
+footer ul{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
+
+@media(max-width:860px){
+  .hero .wrap,.lead-work,.pair,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  figure{max-width:300px;width:100%}
+  .lead-work>div+div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.45);padding-top:28px}
+  .yr{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:110px}
+  .top .wrap{display:block}
+  .top .me{display:block;padding:10px 0 0}
+  .top nav{gap:6px;justify-content:space-between}
+  .top nav a{padding:10px 0;font-size:14px}
+  .yr .v a{padding-block:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.teach,footer{background:#fff;color:#000}.work a,footer a{color:#000}}
+</style>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="#home">Ahmed R. Mahmood</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <h1>Ahmed R. Mahmood</h1>
+        <p class="role">Staff Software Engineer, Google<br>Adjunct Professor of Computer Sciences, UW–Madison</p>
+        <p class="lead">I work on AI for databases: using large language models and machine learning to make queries run faster. I also build and study distributed systems for spatial data, and teach students how databases work inside.</p>
+        <p class="act">
+          <a href="#publications">Publications</a>
+          <a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/ahmedrefaatmahmood/">LinkedIn</a>
+        </p>
+      </div>
+      <figure>
+        <div class="tree" id="tree">
+          <svg viewBox="0 0 520 520" aria-hidden="true"><rect x="0" y="0" width="65" height="65" fill="#ffd354"/><rect x="0" y="65" width="65" height="65" fill="#ffd354"/><rect x="65" y="0" width="65" height="65" fill="#ffd354"/><rect x="65" y="65" width="65" height="65" fill="#ffd354"/><rect x="0" y="130" width="130" height="130" fill="#ffeeb0"/><rect x="130" y="0" width="65" height="65" fill="#ffd354"/><rect x="130" y="65" width="65" height="65" fill="#ffd354"/><rect x="195" y="0" width="65" height="65" fill="#ffd354"/><rect x="195" y="65" width="65" height="65" fill="#ffd354"/><rect x="130" y="130" width="32.5" height="32.5" fill="#ff8a34"/><rect x="130" y="162.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="162.5" y="130" width="32.5" height="32.5" fill="#ff8a34"/><rect x="162.5" y="162.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="130" y="195" width="65" height="65" fill="#ffd354"/><rect x="195" y="130" width="65" height="65" fill="#ffd354"/><rect x="195" y="195" width="65" height="65" fill="#ffd354"/><rect x="0" y="260" width="65" height="65" fill="#ffd354"/><rect x="0" y="325" width="65" height="65" fill="#ffd354"/><rect x="65" y="260" width="65" height="65" fill="#ffd354"/><rect x="65" y="325" width="32.5" height="32.5" fill="#ff8a34"/><rect x="65" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="97.5" y="325" width="32.5" height="32.5" fill="#ff8a34"/><rect x="97.5" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="0" y="390" width="65" height="65" fill="#ffd354"/><rect x="0" y="455" width="65" height="65" fill="#ffd354"/><rect x="65" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="65" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="97.5" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="97.5" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="65" y="455" width="65" height="65" fill="#ffd354"/><rect x="130" y="260" width="65" height="65" fill="#ffd354"/><rect x="130" y="325" width="32.5" height="32.5" fill="#ff8a34"/><rect x="130" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="162.5" y="325" width="32.5" height="32.5" fill="#ff8a34"/><rect x="162.5" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="195" y="260" width="65" height="65" fill="#ffd354"/><rect x="195" y="325" width="65" height="65" fill="#ffd354"/><rect x="130" y="390" width="16.25" height="16.25" fill="#de1026"/><rect x="130" y="406.25" width="16.25" height="16.25" fill="#de1026"/><rect x="146.25" y="390" width="16.25" height="16.25" fill="#de1026"/><rect x="146.25" y="406.25" width="16.25" height="16.25" fill="#de1026"/><rect x="130" y="422.5" width="16.25" height="16.25" fill="#de1026"/><rect x="130" y="438.75" width="16.25" height="16.25" fill="#de1026"/><rect x="146.25" y="422.5" width="16.25" height="16.25" fill="#de1026"/><rect x="146.25" y="438.75" width="16.25" height="16.25" fill="#de1026"/><rect x="162.5" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="162.5" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="130" y="455" width="65" height="65" fill="#ffd354"/><rect x="195" y="390" width="65" height="65" fill="#ffd354"/><rect x="195" y="455" width="65" height="65" fill="#ffd354"/><rect x="260" y="260" width="65" height="65" fill="#ffd354"/><rect x="260" y="325" width="65" height="65" fill="#ffd354"/><rect x="325" y="260" width="65" height="65" fill="#ffd354"/><rect x="325" y="325" width="65" height="65" fill="#ffd354"/><rect x="260" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="260" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="292.5" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="292.5" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="260" y="455" width="65" height="65" fill="#ffd354"/><rect x="325" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="325" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="357.5" y="390" width="32.5" height="32.5" fill="#ff8a34"/><rect x="357.5" y="422.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="325" y="455" width="32.5" height="32.5" fill="#ff8a34"/><rect x="325" y="487.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="357.5" y="455" width="32.5" height="32.5" fill="#ff8a34"/><rect x="357.5" y="487.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="390" y="260" width="65" height="65" fill="#ffd354"/><rect x="390" y="325" width="32.5" height="32.5" fill="#ff8a34"/><rect x="390" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="422.5" y="325" width="16.25" height="16.25" fill="#de1026"/><rect x="422.5" y="341.25" width="16.25" height="16.25" fill="#de1026"/><rect x="438.75" y="325" width="16.25" height="16.25" fill="#de1026"/><rect x="438.75" y="341.25" width="16.25" height="16.25" fill="#de1026"/><rect x="422.5" y="357.5" width="32.5" height="32.5" fill="#ff8a34"/><rect x="455" y="260" width="65" height="65" fill="#ffd354"/><rect x="455" y="325" width="65" height="65" fill="#ffd354"/><rect x="390" y="390" width="65" height="65" fill="#ffd354"/><rect x="390" y="455" width="65" height="65" fill="#ffd354"/><rect x="455" y="390" width="65" height="65" fill="#ffd354"/><rect x="455" y="455" width="65" height="65" fill="#ffd354"/><circle cx="69" cy="411" r="2.6" fill="#282728"/><circle cx="162" cy="373" r="2.6" fill="#282728"/><circle cx="64" cy="392" r="2.6" fill="#282728"/><circle cx="140" cy="441" r="2" fill="#fff"/><circle cx="69" cy="341" r="2.6" fill="#282728"/><circle cx="150" cy="415" r="2" fill="#fff"/><circle cx="184" cy="436" r="2.6" fill="#282728"/><circle cx="116" cy="383" r="2.6" fill="#282728"/><circle cx="228" cy="383" r="2.6" fill="#282728"/><circle cx="87" cy="347" r="2.6" fill="#282728"/><circle cx="124" cy="401" r="2.6" fill="#282728"/><circle cx="106" cy="392" r="2.6" fill="#282728"/><circle cx="131" cy="424" r="2" fill="#fff"/><circle cx="166" cy="404" r="2.6" fill="#282728"/><circle cx="45" cy="424" r="2.6" fill="#282728"/><circle cx="60" cy="388" r="2.6" fill="#282728"/><circle cx="58" cy="395" r="2.6" fill="#282728"/><circle cx="87" cy="404" r="2.6" fill="#282728"/><circle cx="259" cy="393" r="2.6" fill="#282728"/><circle cx="155" cy="339" r="2.6" fill="#282728"/><circle cx="108" cy="423" r="2.6" fill="#282728"/><circle cx="116" cy="411" r="2.6" fill="#282728"/><circle cx="124" cy="353" r="2.6" fill="#282728"/><circle cx="144" cy="361" r="2.6" fill="#282728"/><circle cx="199" cy="374" r="2.6" fill="#282728"/><circle cx="149" cy="395" r="2" fill="#fff"/><circle cx="160" cy="370" r="2.6" fill="#282728"/><circle cx="162" cy="390" r="2.6" fill="#282728"/><circle cx="173" cy="421" r="2.6" fill="#282728"/><circle cx="126" cy="362" r="2.6" fill="#282728"/><circle cx="152" cy="415" r="2" fill="#fff"/><circle cx="189" cy="379" r="2.6" fill="#282728"/><circle cx="143" cy="416" r="2" fill="#fff"/><circle cx="132" cy="404" r="2" fill="#fff"/><circle cx="128" cy="370" r="2.6" fill="#282728"/><circle cx="77" cy="378" r="2.6" fill="#282728"/><circle cx="145" cy="458" r="2.6" fill="#282728"/><circle cx="161" cy="439" r="2" fill="#fff"/><circle cx="153" cy="424" r="2" fill="#fff"/><circle cx="128" cy="427" r="2.6" fill="#282728"/><circle cx="194" cy="381" r="2.6" fill="#282728"/><circle cx="91" cy="477" r="2.6" fill="#282728"/><circle cx="130" cy="436" r="2" fill="#fff"/><circle cx="157" cy="347" r="2.6" fill="#282728"/><circle cx="222" cy="470" r="2.6" fill="#282728"/><circle cx="127" cy="427" r="2.6" fill="#282728"/><circle cx="338" cy="367" r="2.6" fill="#282728"/><circle cx="323" cy="442" r="2.6" fill="#282728"/><circle cx="397" cy="463" r="2.6" fill="#282728"/><circle cx="334" cy="501" r="2.6" fill="#282728"/><circle cx="284" cy="468" r="2.6" fill="#282728"/><circle cx="397" cy="402" r="2.6" fill="#282728"/><circle cx="223" cy="366" r="2.6" fill="#282728"/><circle cx="344" cy="452" r="2.6" fill="#282728"/><circle cx="423" cy="360" r="2.6" fill="#282728"/><circle cx="330" cy="459" r="2.6" fill="#282728"/><circle cx="321" cy="278" r="2.6" fill="#282728"/><circle cx="390" cy="365" r="2.6" fill="#282728"/><circle cx="305" cy="433" r="2.6" fill="#282728"/><circle cx="479" cy="457" r="2.6" fill="#282728"/><circle cx="337" cy="513" r="2.6" fill="#282728"/><circle cx="289" cy="392" r="2.6" fill="#282728"/><circle cx="373" cy="505" r="2.6" fill="#282728"/><circle cx="369" cy="438" r="2.6" fill="#282728"/><circle cx="221" cy="377" r="2.6" fill="#282728"/><circle cx="293" cy="388" r="2.6" fill="#282728"/><circle cx="365" cy="400" r="2.6" fill="#282728"/><circle cx="377" cy="425" r="2.6" fill="#282728"/><circle cx="310" cy="427" r="2.6" fill="#282728"/><circle cx="356" cy="471" r="2.6" fill="#282728"/><circle cx="301" cy="406" r="2.6" fill="#282728"/><circle cx="417" cy="409" r="2.6" fill="#282728"/><circle cx="301" cy="346" r="2.6" fill="#282728"/><circle cx="340" cy="432" r="2.6" fill="#282728"/><circle cx="461" cy="435" r="2.6" fill="#282728"/><circle cx="283" cy="273" r="2.6" fill="#282728"/><circle cx="168" cy="130" r="2.6" fill="#282728"/><circle cx="152" cy="151" r="2.6" fill="#282728"/><circle cx="83" cy="34" r="2.6" fill="#282728"/><circle cx="40" cy="187" r="2.6" fill="#282728"/><circle cx="180" cy="55" r="2.6" fill="#282728"/><circle cx="137" cy="66" r="2.6" fill="#282728"/><circle cx="52" cy="82" r="2.6" fill="#282728"/><circle cx="25" cy="83" r="2.6" fill="#282728"/><circle cx="159" cy="158" r="2.6" fill="#282728"/><circle cx="203" cy="115" r="2.6" fill="#282728"/><circle cx="83" cy="66" r="2.6" fill="#282728"/><circle cx="83" cy="48" r="2.6" fill="#282728"/><circle cx="169" cy="166" r="2.6" fill="#282728"/><circle cx="163" cy="134" r="2.6" fill="#282728"/><circle cx="50" cy="125" r="2.6" fill="#282728"/><circle cx="69" cy="59" r="2.6" fill="#282728"/><circle cx="379" cy="286" r="2.6" fill="#282728"/><circle cx="430" cy="335" r="2" fill="#fff"/><circle cx="416" cy="373" r="2.6" fill="#282728"/><circle cx="435" cy="347" r="2" fill="#fff"/><circle cx="467" cy="305" r="2.6" fill="#282728"/><circle cx="371" cy="353" r="2.6" fill="#282728"/><circle cx="409" cy="369" r="2.6" fill="#282728"/><circle cx="440" cy="360" r="2.6" fill="#282728"/><circle cx="453" cy="268" r="2.6" fill="#282728"/><circle cx="452" cy="310" r="2.6" fill="#282728"/><circle cx="407" cy="317" r="2.6" fill="#282728"/><circle cx="453" cy="357" r="2" fill="#fff"/><circle cx="460" cy="280" r="2.6" fill="#282728"/><circle cx="427" cy="348" r="2" fill="#fff"/><circle cx="407" cy="337" r="2.6" fill="#282728"/><circle cx="437" cy="360" r="2.6" fill="#282728"/><circle cx="405" cy="305" r="2.6" fill="#282728"/><circle cx="407" cy="383" r="2.6" fill="#282728"/><circle cx="463" cy="326" r="2.6" fill="#282728"/><circle cx="437" cy="333" r="2" fill="#fff"/><circle cx="226" cy="223" r="2.6" fill="#282728"/><circle cx="157" cy="87" r="2.6" fill="#282728"/><circle cx="117" cy="465" r="2.6" fill="#282728"/><circle cx="172" cy="258" r="2.6" fill="#282728"/><circle cx="246" cy="166" r="2.6" fill="#282728"/><circle cx="226" cy="281" r="2.6" fill="#282728"/><circle cx="103" cy="147" r="2.6" fill="#282728"/><circle cx="70" cy="112" r="2.6" fill="#282728"/><circle cx="165" cy="171" r="2.6" fill="#282728"/><circle cx="119" cy="263" r="2.6" fill="#282728"/><circle cx="182" cy="170" r="2.6" fill="#282728"/><circle cx="183" cy="369" r="2.6" fill="#282728"/><circle cx="149" cy="101" r="2.6" fill="#282728"/><circle cx="36" cy="106" r="2.6" fill="#282728"/></svg>
+          <img src="ahmed.jpg" width="288" height="288" alt="Portrait of Ahmed R. Mahmood">
+        </div>
+        <figcaption><span>Quadtree cells split where data gathers</span><button type="button" id="play" hidden>Pause</button></figcaption>
+      </figure>
+    </div>
+  </section>
 
-<frameset rows="140,*" frameborder="0" framespacing="0">
+  <section class="work band" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="lead-work">
+        <div>
+          <h3>Rewriting SQL with large language models</h3>
+          <p>At Google I lead the design of LLM-powered SQL-to-SQL rewrite tools. They use large language models to automate query performance tuning.</p>
+        </div>
+        <div>
+          <p class="big">3.6×</p>
+          <p>Up to this much faster overall join runtime than state-of-the-art systems, from SOLAR. It learns from past workloads how to partition data for distributed spatial joins. ICDE 2026, <a href="https://arxiv.org/abs/2504.01292">read the paper</a>.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>Geospatial queries in Google’s F1 Query</h3>
+          <p>F1 Query is Google’s federated SQL engine. I am a core contributor to F1 Geo, which brings distributed geospatial joins and predicates to it, and first author of the paper describing the system at ACM SIGSPATIAL 2026.</p>
+        </div>
+        <div>
+          <h3>A book on spatial-keyword queries</h3>
+          <p><a href="https://doi.org/10.1007/978-3-031-01867-1">Scalable Processing of Spatial-Keyword Queries</a>, written with Walid G. Aref, covers how large systems index, partition and query text tied to places.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<frame name="top" src="header.html" frameborder="0" framespacing="0" scrolling="no">
+  <section class="band" id="publications">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <div class="filt" role="group" aria-label="Filter publications by topic" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">AI and machine learning</button><button type="button" data-f="systems" aria-pressed="false">Distributed systems</button><button type="button" data-f="text" aria-pressed="false">Spatial-keyword</button><button type="button" data-f="index" aria-pressed="false">Indexing</button><button type="button" data-f="analytics" aria-pressed="false">Spatial analytics</button></div>
+      <div id="pubs">
+      <section class="yr"><h3>2026</h3><ul>
+        <li data-t="systems"><h4>F1 Geo: Distributed Geospatial Support in F1 Query</h4><p><b>Ahmed R. Mahmood</b>, Ahmed Aly, David Hinschberger, Petros Venetis</p><p class="v">ACM SIGSPATIAL, industrial track <a href="https://sigspatial2026.sigspatial.org/industry-accepted/" aria-label="Listing: F1 Geo: Distributed Geospatial Support in F1 Query">Listing</a></p></li>
+        <li data-t="ai systems"><h4>SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization</h4><p>Yongyi Liu, <b>Ahmed R. Mahmood</b>, Amr Magdy, Minyao Zhu</p><p class="v">IEEE ICDE <a href="https://arxiv.org/abs/2504.01292" aria-label="arXiv: SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization">arXiv</a></p></li>
+        <li data-t="ai index"><h4>Spatio-Temporal Access Methods: A Survey (2017–2025), Classic, Learned, and Contact Tracing Indexes</h4><p>Syed Muhammed Abubaker, Nada M. Elkordi, Yeasir Rayhan, <b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Preprint <a href="https://www.cs.purdue.edu/homes/aref/papers/STSurveyPart4-2026.pdf" aria-label="PDF: Spatio-Temporal Access Methods: A Survey (2017–2025), Classic, Learned, and Contact Tracing Indexes">PDF</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2025</h3><ul>
+        <li data-t="analytics"><h4>Progressive and Scalable Hotspot Detection through Local K-Function in Spatial Networks</h4><p>Y. Kang, Y. Liu, P. Juvekar, <b>Ahmed R. Mahmood</b>, S. Wang, A. Magdy</p><p class="v">ACM Transactions on Spatial Algorithms and Systems</p></li>
+      </ul></section>
+      <section class="yr"><h3>2024</h3><ul>
+        <li data-t="ai analytics"><h4>Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis</h4><p>Yongyi Liu, Nicolas Lee, Yunfan Kang, Mohammad Reza Shahneh, <b>Ahmed R. Mahmood</b>, Vishal Rohith Chinnam, Aparna Vivek Sarawadekar, Samet Oymak, Ibrahim Sabek, Amr Magdy</p><p class="v">ACM SIGSPATIAL <mark>Best Demo Award</mark> <a href="https://doi.org/10.1145/3678717.3691228" aria-label="DOI: Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis">DOI</a></p></li>
+        <li data-t="analytics"><h4>Pyneapple-R: Scalable and Expressive Spatial Regionalization</h4><p>Yunfan Kang, Yongyi Liu, Hussah Alrashid, Akash Bilgi, Siddhant Purohit, <b>Ahmed R. Mahmood</b>, Sergio J. Rey, Amr Magdy</p><p class="v">IEEE ICDE <a href="https://doi.org/10.1109/ICDE60146.2024.00437" aria-label="DOI: Pyneapple-R: Scalable and Expressive Spatial Regionalization">DOI</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2022</h3><ul>
+        <li data-t="analytics"><h4>PRUC: P-Regions with User-Defined Constraint</h4><p>Yongyi Liu, <b>Ahmed R. Mahmood</b>, Amr Magdy, Sergio Rey</p><p class="v">PVLDB 15(3) <a href="https://doi.org/10.14778/3494124.3494133" aria-label="DOI: PRUC: P-Regions with User-Defined Constraint">DOI</a></p></li>
+        <li data-t="index"><h4>An Experimental Evaluation and Investigation of Waves of Misery in R-trees</h4><p>Lu Xing, Eric Lee, Tong An, Bo-Cheng Chu, <b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Jianguo Wang, Walid G. Aref</p><p class="v">PVLDB 15(3) <a href="https://www.vldb.org/pvldb/vol15/p478-aref.pdf" aria-label="PDF: An Experimental Evaluation and Investigation of Waves of Misery in R-trees">PDF</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2021</h3><ul>
+        <li data-t="systems"><h4>Horizon: Scalable Dependency-driven Data Cleaning</h4><p>El Kindi Rezig, Mourad Ouzzani, Walid G. Aref, Ahmed K. Elmagarmid, <b>Ahmed R. Mahmood</b>, Michael Stonebraker</p><p class="v">PVLDB 14(11) <a href="https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf" aria-label="PDF: Horizon: Scalable Dependency-driven Data Cleaning">PDF</a></p></li>
+        <li data-t="systems"><h4>SWARM: Adaptive Load Balancing in Distributed Streaming Systems for Big Spatial Data</h4><p>Anas Daghistani, Walid G. Aref, Arif Ghafoor, <b>Ahmed R. Mahmood</b></p><p class="v">ACM Transactions on Spatial Algorithms and Systems 7(3) <a href="https://arxiv.org/abs/2002.11862" aria-label="arXiv: SWARM: Adaptive Load Balancing in Distributed Streaming Systems for Big Spatial Data">arXiv</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2020</h3><ul>
+        <li data-t="systems"><h4>Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems</h4><p>Ahmed S. Abdelhamid, <b>Ahmed R. Mahmood</b>, Anas Daghistani, Walid G. Aref</p><p class="v">ACM SIGMOD <a href="https://www.cs.purdue.edu/homes/aref/papers/sigmod2020.pdf" aria-label="PDF: Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems">PDF</a> <a href="https://github.com/purduedb/Prompt" aria-label="Code: Prompt: Dynamic Data-Partitioning for Distributed Micro-batch Stream Processing Systems">Code</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2019</h3><ul>
+        <li data-t="text"><h4>Scalable Processing of Spatial-Keyword Queries</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Morgan &amp; Claypool, Synthesis Lectures on Data Management <mark>Book</mark> <a href="https://doi.org/10.1007/978-3-031-01867-1" aria-label="Publisher: Scalable Processing of Spatial-Keyword Queries">Publisher</a></p></li>
+        <li data-t="index"><h4>Spatio-temporal Access Methods: A Survey (2010–2017)</h4><p><b>Ahmed R. Mahmood</b>, Sri Punni, Walid G. Aref</p><p class="v">GeoInformatica 23(1) <a href="https://doi.org/10.1007/s10707-018-0329-2" aria-label="DOI: Spatio-temporal Access Methods: A Survey (2010–2017)">DOI</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2018</h3><ul>
+        <li data-t="text"><h4>Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster</h4><p><b>Ahmed R. Mahmood</b>, Anas Daghistani, Ahmed M. Aly, Mingjie Tang, Saleh Basalamah, Sunil Prabhakar, Walid G. Aref</p><p class="v">ACM SIGSPATIAL <a href="https://arxiv.org/abs/1709.02533" aria-label="arXiv: Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster">arXiv</a></p></li>
+        <li data-t="text"><h4>FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Walid G. Aref</p><p class="v">IEEE ICDE <a href="https://arxiv.org/abs/1709.02529" aria-label="arXiv: FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams">arXiv</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2016</h3><ul>
+        <li data-t="systems"><h4>Cruncher: Distributed In-Memory Processing for Location-Based Services</h4><p>Ahmed S. Abdelhamid, Mingjie Tang, Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Thamir Qadah, Walid G. Aref, Saleh Basalamah</p><p class="v">IEEE ICDE, demo <a href="https://www.cs.purdue.edu/homes/aref/papers/icde2016-cruncher.pdf" aria-label="PDF: Cruncher: Distributed In-Memory Processing for Location-Based Services">PDF</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2015</h3><ul>
+        <li data-t="systems"><h4>AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Mohamed S. Hassan, Walid G. Aref, Mourad Ouzzani, Hazem Elmeleegy, Thamir Qadah</p><p class="v">PVLDB 8(13) <a href="https://elmi.hbku.edu.qa/en/publications/aqwa-adaptive-query-workload-aware-partitioning-of-big-spatial-da/" aria-label="Record: AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">Record</a></p></li>
+        <li data-t="text"><h4>Tornado: A Distributed Spatio-Textual Stream Processing System</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Thamir Qadah, El Kindi Rezig, Anas Daghistani, Amgad Madkour, Ahmed S. Abdelhamid, Mohamed S. Hassan, Walid G. Aref, Saleh Basalamah</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-tornado-demo.pdf" aria-label="PDF: Tornado: A Distributed Spatio-Textual Stream Processing System">PDF</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2014</h3><ul>
+        <li data-t="index"><h4>Indexing Recent Trajectories of Moving Objects</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Ahmed M. Aly, Saleh Basalamah</p><p class="v">ACM SIGSPATIAL <a href="https://www.cs.purdue.edu/homes/aref/papers/sigspatial2014.pdf" aria-label="PDF: Indexing Recent Trajectories of Moving Objects">PDF</a></p></li>
+      </ul></section>
+      <section class="yr"><h3>2013</h3><ul>
+        <li data-t="index"><h4>The Palm-tree Index: Indexing with the Crowd</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Eduard Dragut, Saleh Basalamah</p><p class="v">VLDB DBCrowd workshop <a href="https://www.cs.purdue.edu/homes/aref/papers/dbcrowd2013.pdf" aria-label="PDF: The Palm-tree Index: Indexing with the Crowd">PDF</a></p></li>
+      </ul></section>
+      </div>
+    </div>
+  </section>
 
-	<frame name="body" src="home.html" frameborder="0" framespacing="0" scrolling="auto">
+  <section class="teach band" id="teaching">
+    <div class="wrap">
+      <h2>Teaching and talks</h2>
+      <div class="cols">
+        <div>
+          <h3>Courses at UW–Madison</h3>
+          <dl>
+            <div><dt><a href="cs544/index.html">CS 544: Introduction to Big Data Systems</a></dt><dd>Starting Spring 2027</dd><dd class="d">Deploying and using distributed systems to store and analyze large datasets, including query languages, streaming data and machine learning.</dd></div>
+            <div><dt><a href="564/index.html">CS 564: Database Management Systems</a></dt><dd>Spring 2026 and Fall 2026</dd><dd class="d">The design and implementation of database systems: data models, file organization, query processing, concurrency control and recovery, with a focus on engineering high-performance storage and query engines.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Invited talks and tutorials</h3>
+          <dl>
+            <div><dt><a href="https://www1.cs.ucr.edu/event-list/2024/05/24/colloquium-ahmed-mahmood-f1-query-and-f1-lighting">F1 Query and F1 Lightning</a></dt><dd>Colloquium, UC Riverside, 2024</dd></div>
+            <div><dt><a href="http://spatialhandling-lectureseries.umiacs.io/talks/l0415/">Scalable Processing of Spatial-keyword Queries</a></dt><dd>Spatial Data Handling Lecture Series, with Walid G. Aref, 2021</dd></div>
+            <div><dt><a href="https://www.cs.purdue.edu/homes/aref/papers/sigmod2017tutorial.pdf">Query Processing Techniques for Big Spatial-Keyword Data</a></dt><dd>Tutorial, ACM SIGMOD, with Walid G. Aref, 2017</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</frameset>
+  <section class="band plain" id="background">
+    <div class="wrap">
+      <h2>Background</h2>
+      <div class="cols">
+        <div>
+          <h3>Positions and education</h3>
+          <dl>
+            <div><dt>Adjunct Professor, UW–Madison</dt><dd>2026 to present</dd></div>
+            <div><dt>Staff Software Engineer, Google</dt><dd>At Google since 2018</dd></div>
+            <div><dt>Ph.D. in Computer Science, Purdue University</dt><dd>2018. Thesis: <a href="https://docs.lib.purdue.edu/dissertations/AAI10843942">Efficient Support of Text and Time in Spatial Data Systems</a></dd></div>
+            <div><dt>M.Sc. and B.Sc. in Computer Science, Alexandria University</dt><dd>2011 and 2006</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Awards, patents and service</h3>
+          <dl>
+            <div><dt>Best Demo Award, ACM SIGSPATIAL</dt><dd>2024, for <a href="https://sigspatial2024.sigspatial.org/awards/">Pyneapple-L</a></dd></div>
+            <div><dt>First place, ACM SIGSPATIAL Student Research Competition</dt><dd>2017, graduate category</dd></div>
+            <div><dt>Inventor</dt><dd>One pending US patent application</dd></div>
+            <div><dt>NSF panel reviewer</dt><dd>2023, Information Integration and Informatics (III)</dd></div>
+            <div><dt>Program committee member and reviewer</dt><dd>PVLDB, SIGMOD, ICDE, VLDB Journal, ACM TODS</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-	
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p class="mail" id="mail">amahmood8 [at] cs [dot] wisc [dot] edu</p>
+    </div>
+    <ul>
+      <li><a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/ahmedrefaatmahmood/">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Ahmed R. Mahmood</small>
+  </div>
+</footer>
+
+<script>
+{
+  // Email link is assembled here so address harvesters see only the spelled-out form.
+  const mail = document.getElementById('mail'), addr = ['amahmood8', 'cs.wisc.edu'].join('@');
+  const link = document.createElement('a');
+  link.href = 'mailto:' + addr;
+  link.textContent = addr;
+  mail.replaceChildren(link);
+
+  // Publication filter. Without JavaScript the full list stays visible.
+  const bar = document.querySelector('.filt'), years = document.querySelectorAll('.yr');
+  bar.hidden = false;
+  bar.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    years.forEach(y => {
+      const items = [...y.querySelectorAll('li')];
+      items.forEach(li => { li.hidden = b.dataset.f !== 'all' && !li.dataset.t.split(' ').includes(b.dataset.f); });
+      y.hidden = items.every(li => li.hidden);
+    });
+  });
+
+  // Highlight the section being read.
+  const links = [...document.querySelectorAll('.top nav a')];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => {
+      const on = a.hash === '#' + en.target.id;
+      a.classList.toggle('on', on);
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+  }), { rootMargin: '-30% 0px -65% 0px' });
+  document.querySelectorAll('section[id],footer[id]').forEach(s => spy.observe(s));
+}
+
+// Live quadtree. Points drift in clusters and the index is rebuilt every frame.
+// It starts by itself for every visitor; the Pause link stops it.
+// The static SVG underneath stays as the fallback.
+{
+  const S = 520, CAP = 4, MAX = 6;
+  const HEAT = [[255,248,226],[255,248,226],[255,238,176],[255,211,84],[255,138,52],[222,16,38],[125,2,56]];
+  const box = document.getElementById('tree'), btn = document.getElementById('play');
+  const cv = document.createElement('canvas'), g = cv.getContext('2d');
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random());
+
+  // Cluster centres circle slowly; the last one travels around the portrait.
+  const centres = t => [
+    [130 + 75 * Math.sin(t * .31), 395 + 70 * Math.cos(t * .37)],
+    [395 + 75 * Math.cos(t * .27), 395 + 65 * Math.sin(t * .41)],
+    [125 + 70 * Math.cos(t * .33 + 1), 130 + 75 * Math.sin(t * .29)],
+    (k => k < .5 ? [130, 100 + 580 * k] : [130 + 580 * (k - .5), 390])((1 - Math.cos(t * .35)) / 2)
+  ];
+  const pts = Array.from({ length: 170 }, (_, i) => {
+    const c = i % 5, wide = c === 4;                       // one in five is background scatter
+    return { c, wide, ox: gauss() * (24 + 9 * c), oy: gauss() * (24 + 9 * c), a: Math.random() * 6.28,
+             v: .4 + Math.random() * .8, hx: Math.random() * S, hy: Math.random() * S, x: 0, y: 0, hit: 0, h: 0 };
+  });
+  let heat = new Map(), lines = new Map(), ring = null, nextRing = 1.5, mouse = null;
+  let clock = 0, last = 0, raf = 0, seen = true, on = true;
+
+  const colour = h => {
+    const i = Math.min(5, Math.floor(h)), f = h - i;
+    return 'rgb(' + HEAT[i].map((v, k) => Math.round(v + (HEAT[i + 1][k] - v) * f)).join() + ')';
+  };
+
+  const move = dt => {
+    const cs = centres(clock), ease = 1 - Math.exp(-dt * 2.2);
+    for (const p of pts) {
+      p.a += p.v * dt;
+      let tx = (p.wide ? p.hx : cs[p.c][0] + p.ox) + 14 * Math.cos(p.a);
+      let ty = (p.wide ? p.hy : cs[p.c][1] + p.oy) + 14 * Math.sin(p.a * 1.3);
+      if (mouse) {
+        const pull = .75 * Math.exp(-((mouse.x - tx) ** 2 + (mouse.y - ty) ** 2) / 24000);
+        tx += (mouse.x - tx) * pull; ty += (mouse.y - ty) * pull;
+      }
+      if (p.x || p.y) { p.x += (tx - p.x) * ease; p.y += (ty - p.y) * ease; } else { p.x = tx; p.y = ty; }
+      p.x = Math.min(S - 3, Math.max(3, p.x)); p.y = Math.min(S - 3, Math.max(3, p.y));
+      p.hit = Math.max(0, p.hit - dt * 1.4);
+    }
+    // Every few seconds a range query sweeps out from one of the clusters.
+    if (!ring && clock > nextRing) {
+      const c = cs[Math.floor(Math.random() * 4)];
+      ring = { x: c[0], y: c[1], r: 0 };
+    }
+    if (ring) {
+      ring.r += dt * 95;
+      for (const p of pts) if (Math.abs(Math.hypot(p.x - ring.x, p.y - ring.y) - ring.r) < 5) p.hit = 1;
+      if (ring.r > 130) { ring = null; nextRing = clock + 2.2; }
+    }
+  };
+
+  const draw = dt => {
+    const k = cv.width / S, heatNow = new Map(), linesNow = new Map(), step = 1 - Math.exp(-dt * 5), cross = [];
+    g.setTransform(k, 0, 0, k, 0, 0);
+    const node = (x, y, w, list, d, from) => {
+      if (w === 260 && x === 260 && y === 0) return;       // the portrait's cell
+      const id = x + ',' + y + ',' + w, was = heat.get(id) ?? from;
+      if (d === 0 || (list.length > CAP && d < MAX)) {
+        const grow = Math.min(1, (lines.get(id) ?? (clock > .1 ? 0 : 1)) + dt * 2.6), h = w / 2;
+        linesNow.set(id, grow); cross.push([x, y, w, grow, d]); heatNow.set(id, was);
+        const q = [[], [], [], []];
+        for (const p of list) q[(p.x >= x + h ? 1 : 0) + (p.y >= y + h ? 2 : 0)].push(p);
+        q.forEach((l, i) => node(x + (i & 1) * h, y + (i >> 1) * h, h, l, d + 1, was));
+      } else {
+        const now = was + (d - was) * (clock > .1 ? step : 1);
+        heatNow.set(id, now);
+        g.fillStyle = colour(now); g.fillRect(x, y, w + .5, w + .5);
+        for (const p of list) p.h = now;
+      }
+    };
+    node(0, 0, S, pts, 0, 1);
+    g.strokeStyle = '#282728';
+    for (const [x, y, w, t, d] of cross) {
+      const m = w / 2, e = m * (1 - (1 - t) ** 3);
+      g.lineWidth = d < 2 ? 1.4 : 1;
+      g.beginPath();
+      g.moveTo(x + m - e, y + m); g.lineTo(x + m + e, y + m);
+      g.moveTo(x + m, y + m - e); g.lineTo(x + m, y + m + e);
+      g.stroke();
+    }
+    if (ring) {
+      g.beginPath(); g.arc(ring.x, ring.y, ring.r, 0, 6.2832);
+      g.globalAlpha = Math.min(1, (130 - ring.r) / 50); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke();
+      g.lineWidth = 1.5; g.strokeStyle = '#7d0238'; g.stroke(); g.globalAlpha = 1;
+    }
+    for (const p of pts) {
+      g.beginPath(); g.arc(p.x, p.y, 3.5 + 3.5 * p.hit, 0, 6.2832);
+      g.fillStyle = p.h > 4.5 ? '#fff' : '#282728'; g.fill();
+      if (p.hit > .05) { g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
+    }
+    heat = heatNow; lines = linesNow;
+  };
+
+  const run = () => {
+    if (on && seen && !document.hidden) { if (!raf) raf = requestAnimationFrame(tick); }
+    else { cancelAnimationFrame(raf); raf = 0; last = 0; }
+  };
+  const tick = now => {
+    raf = 0;
+    const dt = Math.min(.05, last ? Math.max(0, now - last) / 1000 : .016);
+    last = now; clock += dt; move(dt); draw(dt);
+    run();
+  };
+  const at = ev => {
+    const b = box.getBoundingClientRect();
+    mouse = { x: (ev.clientX - b.left) / b.width * S, y: (ev.clientY - b.top) / b.height * S };
+  };
+
+  if (g) {
+    box.insertBefore(cv, box.querySelector('img'));
+    const fit = new ResizeObserver(() => {
+      cv.width = cv.height = Math.round(box.clientWidth * Math.min(2, devicePixelRatio || 1));
+      draw(0);
+    });
+    move(0); fit.observe(box);
+    const view = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); });
+    view.observe(box);
+    document.addEventListener('visibilitychange', run);
+    box.addEventListener('pointermove', at);
+    box.addEventListener('pointerdown', at);
+    for (const e of ['pointerleave', 'pointercancel']) box.addEventListener(e, () => { mouse = null; });
+    const label = () => { btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', btn.textContent + ' the quadtree animation'); };
+    btn.hidden = false; label();
+    btn.addEventListener('click', () => { on = !on; label(); run(); });
+    run();
+  }
+}
+</script>
+</body>
 </html>
