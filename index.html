@@ -46,8 +46,12 @@ h3{font-size:22px;font-weight:700}
 .top nav a:hover,.top nav a.on{border-bottom-color:var(--red);color:var(--red)}
 
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.hero .wrap{row-gap:22px}
+.who{align-self:end}
+.bio{align-self:start}
+figure{grid-area:1/2/3/3}
 .role{font-size:19px;line-height:1.45;margin-top:16px;font-weight:500}
-.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;margin-top:22px;max-width:34em;color:var(--soft)}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;max-width:34em;color:var(--soft)}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .act a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
 .act a:first-child{background:var(--red);border-color:var(--red);color:#fff}
@@ -59,17 +63,14 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:16p
 figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 4px;border:0;background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tree img{position:absolute;left:25%;top:25%;width:50%;height:50%;object-fit:cover;display:block;border:1px solid var(--ink)}
 
-.work{background:var(--red);color:#fff}
-.work a{color:#fff}
+.work,.teach{background:var(--tint)}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:clamp(32px,6vw,88px)}
 .split h3{margin-bottom:14px}
 .split h3.next,.cols h3.next{margin-top:40px}
-.items>div{border-top:1px solid rgba(255,255,255,.45);padding-block:20px 24px}
+.items>div{border-top:1px solid #d9b5b6;padding-block:20px 24px}
 .items h3{margin-bottom:8px}
-.work .side{border-top:1px solid rgba(255,255,255,.45);padding-top:20px}
-.work dl>div{border-color:rgba(255,255,255,.45)}
+.work .side{border-top:1px solid #d9b5b6;padding-top:20px}
 .work dl>div:first-child{border-top:0;padding-top:0}
-.work dd{color:#fff}
 
 .cite{margin-bottom:24px}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
@@ -77,6 +78,9 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .filt button{font:500 16px var(--text);min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .filt button:hover{border-color:var(--ink)}
 .filt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.more{font:700 16px var(--text);min-height:46px;margin-top:10px;padding:0 20px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.more:hover{background:var(--ink);color:#fff}
+.more[hidden]{display:none}
 .yr{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:2px solid var(--ink);padding-block:22px 10px}
 .yr[hidden],li[hidden]{display:none}
 .yr h3{font-size:30px;font-weight:800;line-height:1}
@@ -88,7 +92,6 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .yr .v a{margin-left:12px;display:inline-block}
 mark{background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
 
-.teach{background:var(--tint)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
 .cols h3{margin-bottom:14px}
 .cols p+p{margin-top:14px}
@@ -96,7 +99,13 @@ dl>div{border-top:1px solid #d9b5b6;padding-block:14px}
 .plain dl>div{border-color:var(--line)}
 dt{font-weight:700}
 dd{color:var(--soft);font-size:16px}
-.teach dd{color:#4a494b}
+.work dd,.teach dd{color:#4a494b}
+.next-course{background:#fff;border-left:4px solid var(--red);padding:clamp(20px,2.6vw,32px);margin-bottom:clamp(32px,4vw,52px)}
+.next-course h3{font-size:clamp(23px,2.5vw,30px);margin:4px 0 10px}
+.next-course .term{font-weight:700}
+.next-course p{max-width:44em}
+.next-course ul{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-weight:500}
+.next-course li a{display:inline-block;padding-block:6px}
 .teach .d{margin-top:6px;color:var(--ink)}
 
 footer{background:var(--ink);color:#fff}
@@ -109,7 +118,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
 
 @media(max-width:860px){
   .hero .wrap,.split,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}
-  figure{max-width:300px;width:100%}
+  figure{grid-area:auto;max-width:300px;width:100%}
   .yr{grid-template-columns:minmax(0,1fr);gap:14px}
 }
 @media(max-width:600px){
@@ -121,7 +130,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   .yr .v a{padding-block:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.teach,footer{background:#fff;color:#000}.work a,.work dd,footer a{color:#000}}
+@media print{.yr[hidden]{display:grid}li[hidden]{display:list-item}.top,.filt,.more,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.teach,footer{background:#fff;color:#000}.work a,.work dd,footer a{color:#000}}
 @media (max-width:380px){.top nav a{font-size:13px}}
 </style>
 </head>
@@ -143,16 +152,9 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
 <main id="main">
   <section class="hero" id="home">
     <div class="wrap">
-      <div>
+      <div class="who">
         <h1>Ahmed R. Mahmood</h1>
         <p class="role">Staff Software Engineer, Google<br>Adjunct Professor of Computer Sciences, UW–Madison</p>
-        <p class="lead">I work on AI for databases: using large language models and machine learning to make queries run faster. I also build and study distributed systems for spatial data, and teach students how databases work inside.</p>
-        <p class="act">
-          <a href="#publications">Publications</a>
-          <a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/ahmedrefaatmahmood/">LinkedIn</a>
-          <a data-github-only href="https://pages.cs.wisc.edu/~amahmood8/">UW–Madison site</a>
-        </p>
       </div>
       <figure>
         <div class="tree" id="tree">
@@ -161,6 +163,15 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
         </div>
         <figcaption><span>Quadtree cells split where data gathers</span><button type="button" id="play" hidden>Pause</button></figcaption>
       </figure>
+      <div class="bio">
+        <p class="lead">I work on AI for databases: using large language models and machine learning to make queries run faster. I also build and study distributed systems for spatial data, and teach students how databases work inside.</p>
+        <p class="act">
+          <a href="#publications">Publications</a>
+          <a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/ahmedrefaatmahmood/">LinkedIn</a>
+          <a data-github-only href="https://pages.cs.wisc.edu/~amahmood8/">UW–Madison site</a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -190,11 +201,11 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
     <div class="wrap">
       <h2>Publications</h2>
       <p class="cite">See citations and the latest list on <a href="https://scholar.google.com/citations?user=NDYpQlEAAAAJ">Google Scholar</a>.</p>
-      <div class="filt" role="group" aria-label="Filter publications by topic" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">AI and machine learning</button><button type="button" data-f="systems" aria-pressed="false">Distributed systems</button><button type="button" data-f="text" aria-pressed="false">Spatial-keyword</button><button type="button" data-f="index" aria-pressed="false">Indexing</button><button type="button" data-f="analytics" aria-pressed="false">Spatial analytics</button></div>
+      <div class="filt" role="group" aria-label="Filter publications by topic" hidden><button type="button" data-f="pick" aria-pressed="false">Selected</button><button type="button" data-f="all" aria-pressed="true">All 40</button><button type="button" data-f="ai" aria-pressed="false">AI and machine learning</button><button type="button" data-f="systems" aria-pressed="false">Distributed systems</button><button type="button" data-f="text" aria-pressed="false">Spatial-keyword</button><button type="button" data-f="index" aria-pressed="false">Indexing</button><button type="button" data-f="analytics" aria-pressed="false">Spatial analytics</button></div>
       <div id="pubs">
       <section class="yr"><h3>2026</h3><ul>
-        <li data-t="systems"><h4>F1 Geo: Distributed Geospatial Support in F1 Query</h4><p><b>Ahmed R. Mahmood</b>, Ahmed Aly, David Hinschberger, Petros Venetis</p><p class="v">ACM SIGSPATIAL, industrial track <a href="https://sigspatial2026.sigspatial.org/industry-accepted/" aria-label="Listing: F1 Geo: Distributed Geospatial Support in F1 Query">Listing</a></p></li>
-        <li data-t="ai systems"><h4>SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization</h4><p>Yongyi Liu, Ahmed Abdelmaguid, <b>Ahmed R. Mahmood</b>, Amr Magdy, Minyao Zhu</p><p class="v">IEEE ICDE <a href="https://doi.org/10.1109/ICDE65706.2026.00063" aria-label="DOI: SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization">DOI</a> <a href="https://arxiv.org/abs/2504.01292" aria-label="arXiv: SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization">arXiv</a></p></li>
+        <li data-t="systems pick"><h4>F1 Geo: Distributed Geospatial Support in F1 Query</h4><p><b>Ahmed R. Mahmood</b>, Ahmed Aly, David Hinschberger, Petros Venetis</p><p class="v">ACM SIGSPATIAL, industrial track <a href="https://sigspatial2026.sigspatial.org/industry-accepted/" aria-label="Listing: F1 Geo: Distributed Geospatial Support in F1 Query">Listing</a></p></li>
+        <li data-t="ai systems pick"><h4>SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization</h4><p>Yongyi Liu, Ahmed Abdelmaguid, <b>Ahmed R. Mahmood</b>, Amr Magdy, Minyao Zhu</p><p class="v">IEEE ICDE <a href="https://doi.org/10.1109/ICDE65706.2026.00063" aria-label="DOI: SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization">DOI</a> <a href="https://arxiv.org/abs/2504.01292" aria-label="arXiv: SOLAR: Scalable Distributed Spatial Joins through Learning-based Optimization">arXiv</a></p></li>
         <li data-t="ai systems"><h4>iPDB: SQL with ML and LLM Predicates</h4><p>Udesh Kumarasinghe, Tyler Liu, <b>Ahmed R. Mahmood</b>, Chunwei Liu, Walid G. Aref</p><p class="v">PVLDB 19(12), demo <a href="https://www.vldb.org/pvldb/vol19/p4782-kumarasinghe.pdf" aria-label="PDF: iPDB: SQL with ML and LLM Predicates">PDF</a></p></li>
         <li data-t="ai systems"><h4>iPDB: Optimizing Semantic SQL Queries</h4><p>Udesh Kumarasinghe, Tyler Liu, <b>Ahmed R. Mahmood</b>, Chunwei Liu, Walid G. Aref</p><p class="v">Preprint <a href="https://arxiv.org/abs/2601.16432" aria-label="arXiv: iPDB: Optimizing Semantic SQL Queries">arXiv</a></p></li>
         <li data-t="ai index"><h4>Spatio-Temporal Access Methods: A Survey (2017–2025), Classic, Learned, and Contact Tracing Indexes</h4><p>Syed Muhammed Abubaker, Nada M. Elkordi, Yeasir Rayhan, <b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Preprint <a href="https://www.cs.purdue.edu/homes/aref/papers/STSurveyPart4-2026.pdf" aria-label="PDF: Spatio-Temporal Access Methods: A Survey (2017–2025), Classic, Learned, and Contact Tracing Indexes">PDF</a></p></li>
@@ -202,7 +213,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
         <li data-t="text index"><h4>Frequency-Aware Indexing for Spatio-Textual Data Streams</h4><p>Udesh Kumarasinghe, <b>Ahmed R. Mahmood</b>, Ahmed Aly, Walid G. Aref</p><p class="v">ACM Transactions on Spatial Algorithms and Systems <a href="https://doi.org/10.1145/3862470" aria-label="DOI: Frequency-Aware Indexing for Spatio-Textual Data Streams">DOI</a></p></li>
       </ul></section>
       <section class="yr"><h3>2024</h3><ul>
-        <li data-t="ai analytics"><h4>Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis</h4><p>Yongyi Liu, Nicolas Lee, Yunfan Kang, Mohammad Reza Shahneh, <b>Ahmed R. Mahmood</b>, Vishal Rohith Chinnam, Aparna Vivek Sarawadekar, Samet Oymak, Ibrahim Sabek, Amr Magdy</p><p class="v">ACM SIGSPATIAL <mark>Best Demo Award</mark> <a href="https://doi.org/10.1145/3678717.3691228" aria-label="DOI: Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis">DOI</a></p></li>
+        <li data-t="ai analytics pick"><h4>Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis</h4><p>Yongyi Liu, Nicolas Lee, Yunfan Kang, Mohammad Reza Shahneh, <b>Ahmed R. Mahmood</b>, Vishal Rohith Chinnam, Aparna Vivek Sarawadekar, Samet Oymak, Ibrahim Sabek, Amr Magdy</p><p class="v">ACM SIGSPATIAL <mark>Best Demo Award</mark> <a href="https://doi.org/10.1145/3678717.3691228" aria-label="DOI: Pyneapple-L: Scalable Expressive Learning-based Spatial Analysis">DOI</a></p></li>
         <li data-t="analytics"><h4>Pyneapple-R: Scalable and Expressive Spatial Regionalization</h4><p>Yunfan Kang, Yongyi Liu, Hussah Alrashid, Akash Bilgi, Siddhant Purohit, <b>Ahmed R. Mahmood</b>, Sergio J. Rey, Amr Magdy</p><p class="v">IEEE ICDE <a href="https://doi.org/10.1109/ICDE60146.2024.00437" aria-label="DOI: Pyneapple-R: Scalable and Expressive Spatial Regionalization">DOI</a></p></li>
       </ul></section>
       <section class="yr"><h3>2023</h3><ul>
@@ -228,7 +239,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
       </ul></section>
       <section class="yr"><h3>2018</h3><ul>
         <li data-t="text"><h4>Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster</h4><p><b>Ahmed R. Mahmood</b>, Anas Daghistani, Ahmed M. Aly, Mingjie Tang, Saleh Basalamah, Sunil Prabhakar, Walid G. Aref</p><p class="v">ACM SIGSPATIAL <a href="https://arxiv.org/abs/1709.02533" aria-label="arXiv: Adaptive Processing of Spatial-Keyword Data over a Distributed Streaming Cluster">arXiv</a></p></li>
-        <li data-t="text"><h4>FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Walid G. Aref</p><p class="v">IEEE ICDE <a href="https://arxiv.org/abs/1709.02529" aria-label="arXiv: FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams">arXiv</a></p></li>
+        <li data-t="text pick"><h4>FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Walid G. Aref</p><p class="v">IEEE ICDE <a href="https://arxiv.org/abs/1709.02529" aria-label="arXiv: FAST: Frequency-Aware Indexing for Spatio-Textual Data Streams">arXiv</a></p></li>
         <li data-t="index"><h4>Disk-Based Indexing of Recent Trajectories</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Tatiana Kuznetsova, Saleh Basalamah, Walid G. Aref</p><p class="v">ACM Transactions on Spatial Algorithms and Systems 4(3) <a href="https://www.semanticscholar.org/paper/Disk-Based-Indexing-of-Recent-Trajectories-Mahmood-Aly/5cfebbb3d98fed0027265d322c0d9160e7e0ec25" aria-label="Record: Disk-Based Indexing of Recent Trajectories">Record</a></p></li>
         <li data-t="index"><h4>Indexing with Crowds</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Saleh Basalamah</p><p class="v">Encyclopedia of Database Systems, book chapter <a href="https://doi.org/10.1007/978-1-4614-8265-9_80656" aria-label="DOI: Indexing with Crowds">DOI</a></p></li>
         <li data-t="systems"><h4>Streaming Big Spatial Data</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref</p><p class="v">Encyclopedia of Big Data Technologies, book chapter <a href="https://doi.org/10.1007/978-3-319-77525-8_70" aria-label="DOI: Streaming Big Spatial Data">DOI</a></p></li>
@@ -244,8 +255,8 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
         <li data-t="text"><h4>Atlas: On the Expression of Spatial-Keyword Group Queries Using Extended Relational Constructs</h4><p><b>Ahmed R. Mahmood</b>, Walid G. Aref, Ahmed M. Aly, Mingjie Tang</p><p class="v">ACM SIGSPATIAL <a href="https://www.cs.purdue.edu/homes/aref/papers/sigspatial2016atlas.pdf" aria-label="PDF: Atlas: On the Expression of Spatial-Keyword Group Queries Using Extended Relational Constructs">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2015</h3><ul>
-        <li data-t="systems"><h4>AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Mohamed S. Hassan, Walid G. Aref, Mourad Ouzzani, Hazem Elmeleegy, Thamir Qadah</p><p class="v">PVLDB 8(13) <a href="https://elmi.hbku.edu.qa/en/publications/aqwa-adaptive-query-workload-aware-partitioning-of-big-spatial-da/" aria-label="Record: AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">Record</a></p></li>
-        <li data-t="text"><h4>Tornado: A Distributed Spatio-Textual Stream Processing System</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Thamir Qadah, El Kindi Rezig, Anas Daghistani, Amgad Madkour, Ahmed S. Abdelhamid, Mohamed S. Hassan, Walid G. Aref, Saleh Basalamah</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-tornado-demo.pdf" aria-label="PDF: Tornado: A Distributed Spatio-Textual Stream Processing System">PDF</a></p></li>
+        <li data-t="systems pick"><h4>AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, <b>Ahmed R. Mahmood</b>, Mohamed S. Hassan, Walid G. Aref, Mourad Ouzzani, Hazem Elmeleegy, Thamir Qadah</p><p class="v">PVLDB 8(13) <a href="https://elmi.hbku.edu.qa/en/publications/aqwa-adaptive-query-workload-aware-partitioning-of-big-spatial-da/" aria-label="Record: AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">Record</a></p></li>
+        <li data-t="text pick"><h4>Tornado: A Distributed Spatio-Textual Stream Processing System</h4><p><b>Ahmed R. Mahmood</b>, Ahmed M. Aly, Thamir Qadah, El Kindi Rezig, Anas Daghistani, Amgad Madkour, Ahmed S. Abdelhamid, Mohamed S. Hassan, Walid G. Aref, Saleh Basalamah</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-tornado-demo.pdf" aria-label="PDF: Tornado: A Distributed Spatio-Textual Stream Processing System">PDF</a></p></li>
         <li data-t="systems"><h4>A Demonstration of AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data</h4><p>Ahmed M. Aly, Ahmed S. Abdelhamid, <b>Ahmed R. Mahmood</b>, Walid G. Aref, Mohamed S. Hassan, Hazem Elmeleegy, Mourad Ouzzani</p><p class="v">PVLDB 8(12), demo <a href="https://www.cs.purdue.edu/homes/aref/papers/vldb2015-aqwa-demo.pdf" aria-label="PDF: A Demonstration of AQWA: Adaptive Query-Workload-Aware Partitioning of Big Spatial Data">PDF</a></p></li>
       </ul></section>
       <section class="yr"><h3>2014</h3><ul>
@@ -259,17 +270,23 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
         <li data-t="systems"><h4>Defending against Energy Efficient Link Layer Jamming Denial of Service Attack in Wireless Sensor Networks</h4><p><b>Ahmed R. Mahmood</b>, Hussein H. Aly, Mohamed N. El-Derini</p><p class="v">IEEE/ACS AICCSA <a href="https://doi.org/10.1109/AICCSA.2011.6126589" aria-label="DOI: Defending against Energy Efficient Link Layer Jamming Denial of Service Attack in Wireless Sensor Networks">DOI</a></p></li>
       </ul></section>
       </div>
+      <button type="button" class="more" id="all" hidden>Show all 40 publications</button>
     </div>
   </section>
 
   <section class="teach band" id="teaching">
     <div class="wrap">
       <h2>Teaching and talks</h2>
+      <div class="next-course">
+        <p class="term">Spring 2027, UW–Madison</p>
+        <h3><a href="courses/cs544/index.html">CS 544: Introduction to Big Data Systems</a></h3>
+        <p>Deploying and using distributed systems to store and analyze large datasets, including query languages, streaming data and machine learning.</p>
+        <ul><li><a href="courses/cs544/index.html">Schedule</a></li><li><a href="courses/cs544/syllabus.html">Syllabus</a></li><li><a href="courses/cs544/projects.html">Projects</a></li><li><a href="courses/cs544/help.html">Help</a></li></ul>
+      </div>
       <div class="split">
         <div>
-          <h3>Courses at UW–Madison</h3>
+          <h3>Past courses at UW–Madison</h3>
           <dl>
-            <div><dt><a href="courses/cs544/index.html">CS 544: Introduction to Big Data Systems</a></dt><dd>Starting Spring 2027</dd><dd class="d">Deploying and using distributed systems to store and analyze large datasets, including query languages, streaming data and machine learning.</dd></div>
             <div><dt><a href="courses/564/index.html">CS 564: Database Management Systems</a></dt><dd>Spring 2026 and Fall 2026</dd><dd class="d">The design and implementation of database systems: data models, file organization, query processing, concurrency control and recovery, with a focus on engineering high-performance storage and query engines.</dd></div>
           </dl>
           <h3 class="next">Courses at Purdue University</h3>
@@ -358,18 +375,26 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   link.textContent = addr;
   mail.replaceChildren(link);
 
-  // Publication filter. Without JavaScript the full list stays visible.
-  const bar = document.querySelector('.filt'), years = document.querySelectorAll('.yr');
-  bar.hidden = false;
-  bar.addEventListener('click', ev => {
-    const b = ev.target.closest('button');
-    if (!b) return;
-    bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  // Publication filter. It opens on the selected papers; without JavaScript the full list stays visible.
+  const bar = document.querySelector('.filt'), years = document.querySelectorAll('.yr'), all = document.getElementById('all');
+  const show = f => {
+    bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
     years.forEach(y => {
       const items = [...y.querySelectorAll('li')];
-      items.forEach(li => { li.hidden = b.dataset.f !== 'all' && !li.dataset.t.split(' ').includes(b.dataset.f); });
+      items.forEach(li => { li.hidden = f !== 'all' && !li.dataset.t.split(' ').includes(f); });
       y.hidden = items.every(li => li.hidden);
     });
+    all.hidden = f === 'all';
+  };
+  bar.hidden = false;
+  show('pick');
+  bar.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (b) show(b.dataset.f);
+  });
+  all.addEventListener('click', () => {
+    show('all');
+    bar.querySelector('[data-f=all]').focus({ preventScroll: true });
   });
 
   // Highlight the section being read.
