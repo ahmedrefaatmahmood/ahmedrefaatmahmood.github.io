@@ -85,16 +85,18 @@ figcaption button{flex:none;font:500 15px var(--text);min-height:44px;padding:0 
 .yr .v a{margin-left:12px;display:inline-block}
 mark{background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
 
-.awards{background:var(--tint)}
-.top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px)}
-.top2>div{border-top:4px solid var(--red);padding-top:20px}
-.when{font:800 clamp(52px,6.4vw,80px)/1 var(--display);letter-spacing:-.03em;color:var(--red)}
-.top2 h3{font-size:clamp(22px,2.3vw,28px);margin:12px 0 10px}
-.awards .sub{margin:clamp(36px,4vw,52px) 0 14px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,44px)}
-.three li{border-top:1px solid #d9b5b6;padding-block:14px}
-.three b,.three span{display:block}
-.three span{font-size:16px;color:#4a494b}
+.ph{margin-bottom:16px}
+.prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:clamp(36px,4vw,56px)}
+.prizes.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.prizes li{background:var(--red);color:#fff;padding:clamp(22px,2.4vw,32px)}
+.prizes a{color:#fff}
+.prizes h4{font:800 clamp(21px,2vw,25px)/1.2 var(--display)}
+.prizes.two h4{font-size:clamp(24px,2.7vw,34px)}
+.prizes .yr1{font-weight:700;margin:8px 0}
+.work .prizes li{background:#fff;color:var(--ink)}
+.work .prizes a,.work .prizes .yr1{color:var(--red)}
+.also{margin-bottom:clamp(36px,4vw,56px)}
+.cols h3.next{margin-top:36px}
 
 .teach{background:var(--tint)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
@@ -117,7 +119,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
 
 @media(max-width:860px){
-  .hero .wrap,.lead-work,.pair,.cols,.top2,.three,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.lead-work,.pair,.cols,.prizes,.prizes.two,footer .wrap{grid-template-columns:minmax(0,1fr)}
   figure{max-width:300px;width:100%}
   .lead-work>div+div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.45);padding-top:28px}
   .yr{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -126,13 +128,12 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   html{scroll-padding-top:110px}
   .top .wrap{display:block}
   .top .me{display:block;padding:10px 0 0}
-  .top nav{gap:6px;justify-content:space-between}
+  .top nav{gap:4px;justify-content:space-between}
   .top nav a{padding:10px 0;font-size:14px}
-  .top nav a[href="#work"]{display:none}
   .yr .v a{padding-block:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.awards,.teach,footer{background:#fff;color:#000}.work a,footer a{color:#000}}
+@media print{.top,.filt,.act,.tree svg,.tree canvas,figcaption{display:none}.work,.teach,.prizes li,footer{background:#fff;color:#000}.work a,.prizes a,footer a{color:#000}}
 @media (max-width:380px){.top nav a{font-size:13px}}
 </style>
 </head>
@@ -142,8 +143,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   <div class="wrap">
     <a class="me" href="#home">Ahmed R. Mahmood</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#awards">Awards</a>
+      <a href="#work">Research</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Teaching</a>
       <a href="#background">Background</a>
@@ -178,7 +178,13 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
 
   <section class="work band" id="work">
     <div class="wrap">
-      <h2>Selected work</h2>
+      <h2>Research and selected work</h2>
+      <h3 class="ph">Research awards</h3>
+      <ul class="prizes two">
+        <li><h4>Best Demo Award, ACM SIGSPATIAL</h4><p class="yr1">2024</p><p>For <a href="https://sigspatial2024.sigspatial.org/awards/">Pyneapple-L</a>, a system for scalable, learning-based spatial analysis.</p></li>
+        <li><h4>First place, ACM SIGSPATIAL Student Research Competition</h4><p class="yr1">2017</p><p>Graduate category, for research on Tornado, a distributed system for streams of text and location data.</p></li>
+      </ul>
+      <p class="also">Also: ACM SIGMOD Travel Award, 2017, and ACM SIGSPATIAL Travel Award, 2016 and 2017.</p>
       <div class="lead-work">
         <div>
           <h3>Rewriting SQL with large language models</h3>
@@ -199,28 +205,6 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
           <p><a href="https://doi.org/10.1007/978-3-031-01867-1">Scalable Processing of Spatial-Keyword Queries</a>, written with Walid G. Aref, covers how large systems index, partition and query text tied to places.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="awards band" id="awards">
-    <div class="wrap">
-      <h2>Awards</h2>
-      <div class="top2">
-        <div><p class="when">2024</p><h3>Best Demo Award, ACM SIGSPATIAL</h3><p>For <a href="https://sigspatial2024.sigspatial.org/awards/">Pyneapple-L</a>, a system for scalable, learning-based spatial analysis.</p></div>
-        <div><p class="when">2017</p><h3>First place, ACM SIGSPATIAL Student Research Competition</h3><p>Graduate category, for research on Tornado, a distributed system for streams of text and location data.</p></div>
-      </div>
-      <h3 class="sub">Teaching awards</h3>
-      <ul class="three">
-        <li><b>Raymond Boyce Graduate Teacher Award</b><span>Purdue University, 2015. <a href="https://www.cs.purdue.edu/news/articles/2025/2025_purdue_cs_awards.html">About the award</a></span></li>
-        <li><b><a href="https://www.purdue.edu/newsroom/archive/purduetoday/releases/2015/Q2/graduate-students-honored-for-teaching-excellence.html">Teaching Academy Graduate Teaching Award</a></b><span>Purdue University, 2015</span></li>
-        <li><b>CS Teaching Fellow Program</b><span>Purdue University, 2015–2016</span></li>
-      </ul>
-      <h3 class="sub">Travel awards and earlier honors</h3>
-      <ul class="three">
-        <li><b>ACM travel awards</b><span>SIGMOD, 2017, and SIGSPATIAL, 2016 and 2017</span></li>
-        <li><b>Prof. Naeem Abo Taleb Prize</b><span>For top computer science students, Alexandria University, 2006. Also Faculty Certificate of Honor, 2001–2006</span></li>
-        <li><b>National Scholarship for Academic Excellence</b><span>Egyptian Ministry of Higher Education, 2001</span></li>
-      </ul>
     </div>
   </section>
 
@@ -297,6 +281,12 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
   <section class="teach band" id="teaching">
     <div class="wrap">
       <h2>Teaching and talks</h2>
+      <h3 class="ph">Teaching awards</h3>
+      <ul class="prizes">
+        <li><h4>Raymond Boyce Graduate Teacher Award</h4><p class="yr1">2015</p><p>Purdue University. <a href="https://www.cs.purdue.edu/news/articles/2025/2025_purdue_cs_awards.html">About the award</a></p></li>
+        <li><h4>Teaching Academy Graduate Teaching Award</h4><p class="yr1">2015</p><p>Purdue University. <a href="https://www.purdue.edu/newsroom/archive/purduetoday/releases/2015/Q2/graduate-students-honored-for-teaching-excellence.html">Announcement</a></p></li>
+        <li><h4>CS Teaching Fellow Program</h4><p class="yr1">2015–2016</p><p>Purdue University</p></li>
+      </ul>
       <div class="cols">
         <div>
           <h3>Courses at UW–Madison</h3>
@@ -353,6 +343,12 @@ footer small{grid-column:1/-1;font-size:14px;color:#c9c7c8}
             <div><dt>Inventor</dt><dd>One pending US patent application</dd></div>
             <div><dt>NSF panel reviewer</dt><dd>2023, Information Integration and Informatics (III)</dd></div>
             <div><dt>Program committee member and reviewer</dt><dd>PVLDB, SIGMOD, ICDE, VLDB Journal, ACM TODS</dd></div>
+          </dl>
+          <h3 class="next">Student honors</h3>
+          <dl>
+            <div><dt>Prof. Naeem Abo Taleb Prize</dt><dd>Top computer science students, Alexandria University, 2006</dd></div>
+            <div><dt>Faculty Certificate of Honor</dt><dd>Alexandria University, 2001–2006</dd></div>
+            <div><dt>National Scholarship for Academic Excellence</dt><dd>Egyptian Ministry of Higher Education, 2001</dd></div>
           </dl>
         </div>
       </div>
